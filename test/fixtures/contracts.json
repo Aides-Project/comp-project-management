@@ -1,0 +1,4905 @@
+[
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "input": {
+      "resource": "asana.12001.12002"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "input": {
+      "resource": "asana.12001.12002"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "input": {
+      "resource": "asana.12001.12002"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "input": {
+      "resource": "asana.12001.12002"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "input": {
+      "resource": "asana.12001.12002"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "input": {
+      "resource": "asana.12001.12002",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "input": {
+      "resource": "asana.12001.12002"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "sections",
+    "input": {
+      "resource": "asana.12001.12002"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "sections",
+    "input": {
+      "resource": "asana.12001.12002"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "sections",
+    "input": {
+      "resource": "asana.12001.12002"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "sections",
+    "input": {
+      "resource": "asana.12001.12002"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "sections",
+    "input": {
+      "resource": "asana.12001.12002"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "sections",
+    "input": {
+      "resource": "asana.12001.12002",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "sections",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "sections",
+    "input": {
+      "resource": "asana.12001.12002"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "detail",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "detail",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "detail",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "detail",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "detail",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "detail",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "detail",
+    "input": {
+      "resource": "",
+      "id": "41"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "detail",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "subtasks",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "subtasks",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "subtasks",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "subtasks",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "subtasks",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "subtasks",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "subtasks",
+    "input": {
+      "resource": "",
+      "id": "41"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "subtasks",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "comments",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "comments",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "comments",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "comments",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "comments",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "comments",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "comments",
+    "input": {
+      "resource": "",
+      "id": "41"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "comments",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "create",
+    "input": {
+      "resource": "asana.12001.12002",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Proofread"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "create",
+    "input": {
+      "resource": "asana.12001.12002",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Proofread"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "create",
+    "input": {
+      "resource": "asana.12001.12002",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Proofread"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "create",
+    "input": {
+      "resource": "asana.12001.12002",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Proofread"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "create",
+    "input": {
+      "resource": "asana.12001.12002",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Proofread"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "create",
+    "input": {
+      "resource": "asana.12001.12002",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Proofread",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "create",
+    "input": {
+      "resource": "",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Proofread"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "create",
+    "input": {
+      "resource": "asana.12001.12002",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Proofread"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "comment",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "message": "Looks good"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "comment",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "message": "Looks good"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "comment",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "message": "Looks good"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "comment",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "message": "Looks good"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "comment",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "message": "Looks good"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "comment",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "message": "Looks good",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "comment",
+    "input": {
+      "resource": "",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "message": "Looks good"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "comment",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "message": "Looks good"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "move",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "section": "83",
+      "sectionName": "Review"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "move",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "section": "83",
+      "sectionName": "Review"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "move",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "section": "83",
+      "sectionName": "Review"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "move",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "section": "83",
+      "sectionName": "Review"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "move",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "section": "83",
+      "sectionName": "Review"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "move",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "section": "83",
+      "sectionName": "Review",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "move",
+    "input": {
+      "resource": "",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "section": "83",
+      "sectionName": "Review"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "move",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "section": "83",
+      "sectionName": "Review"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "assign",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "member": "32",
+      "memberName": "Taylor"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "assign",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "member": "32",
+      "memberName": "Taylor"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "assign",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "member": "32",
+      "memberName": "Taylor"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "assign",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "member": "32",
+      "memberName": "Taylor"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "assign",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "member": "32",
+      "memberName": "Taylor"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "assign",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "member": "32",
+      "memberName": "Taylor",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "assign",
+    "input": {
+      "resource": "",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "member": "32",
+      "memberName": "Taylor"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "assign",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "member": "32",
+      "memberName": "Taylor"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "due",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "due": "2027-04-15"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "due",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "due": "2027-04-15"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "due",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "due": "2027-04-15"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "due",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "due": "2027-04-15"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "due",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "due": "2027-04-15"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "due",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "due": "2027-04-15",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "due",
+    "input": {
+      "resource": "",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "due": "2027-04-15"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "due",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "due": "2027-04-15"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "complete",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "complete",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "complete",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "complete",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "complete",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "complete",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "complete",
+    "input": {
+      "resource": "",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "complete",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "reopen",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "reopen",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "reopen",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "reopen",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "reopen",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "reopen",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "reopen",
+    "input": {
+      "resource": "",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "reopen",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Review",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "input": {
+      "resource": "asana.12001.12002",
+      "also": "12003"
+    },
+    "caller": "view",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "project": "Release · Beta",
+      "items": [
+        {
+          "id": "41",
+          "title": "Release",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "projectResource": "asana.12001.12003",
+          "projectName": "Beta"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "asana",
+    "operation": "move",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "section": "83",
+      "sectionName": "Review",
+      "also": "12003"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "comment",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "message": "Looks good",
+      "also": "12003"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "assign",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "member": "32",
+      "memberName": "Taylor",
+      "also": "12003"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "due",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "due": "2027-04-15",
+      "also": "12003"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "complete",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "also": "12003"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "reopen",
+    "input": {
+      "resource": "asana.12001.12002",
+      "id": "41",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "also": "12003"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "create",
+    "input": {
+      "resource": "asana.12001.12002",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "title": "Proofread",
+      "also": "12003"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "sections",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "sections",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "sections",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "sections",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "sections",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "sections",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "sections",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "sections",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "members",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "members",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "members",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "members",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "members",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "members",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "members",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "members",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "detail",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "detail",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "detail",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "detail",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "detail",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "detail",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "detail",
+    "input": {
+      "resource": "",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "detail",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "comments",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "comments",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "comments",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "comments",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "comments",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "comments",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "comments",
+    "input": {
+      "resource": "",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "comments",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "placement",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "section": "444444444444444444444444",
+      "after": "top"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "placement",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "section": "444444444444444444444444",
+      "after": "top"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "placement",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "section": "444444444444444444444444",
+      "after": "top"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "placement",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "section": "444444444444444444444444",
+      "after": "top"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "placement",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "section": "444444444444444444444444",
+      "after": "top"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "placement",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "section": "444444444444444444444444",
+      "after": "top",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "placement",
+    "input": {
+      "resource": "",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "section": "444444444444444444444444",
+      "after": "top"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "placement",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "section": "444444444444444444444444",
+      "after": "top"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "create",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "title": "Testing"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "create",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "title": "Testing"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "create",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "title": "Testing"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "create",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "title": "Testing"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "create",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "title": "Testing"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "create",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "title": "Testing",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "create",
+    "input": {
+      "resource": "",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "title": "Testing"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "create",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "projectVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "title": "Testing"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "create",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "title": "Testing"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "comment",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "message": "Thanks."
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "comment",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "message": "Thanks."
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "comment",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "message": "Thanks."
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "comment",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "message": "Thanks."
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "comment",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "message": "Thanks."
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "comment",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "message": "Thanks.",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "comment",
+    "input": {
+      "resource": "",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "message": "Thanks."
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "comment",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "message": "Thanks."
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "comment",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "message": "Thanks."
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "move",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "after": "top",
+      "before": "bottom",
+      "afterName": "top",
+      "beforeName": "bottom",
+      "positionVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "move",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "after": "top",
+      "before": "bottom",
+      "afterName": "top",
+      "beforeName": "bottom",
+      "positionVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "move",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "after": "top",
+      "before": "bottom",
+      "afterName": "top",
+      "beforeName": "bottom",
+      "positionVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "move",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "after": "top",
+      "before": "bottom",
+      "afterName": "top",
+      "beforeName": "bottom",
+      "positionVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "move",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "after": "top",
+      "before": "bottom",
+      "afterName": "top",
+      "beforeName": "bottom",
+      "positionVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "move",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "after": "top",
+      "before": "bottom",
+      "afterName": "top",
+      "beforeName": "bottom",
+      "positionVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "move",
+    "input": {
+      "resource": "",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "after": "top",
+      "before": "bottom",
+      "afterName": "top",
+      "beforeName": "bottom",
+      "positionVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "move",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "after": "top",
+      "before": "bottom",
+      "afterName": "top",
+      "beforeName": "bottom",
+      "positionVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "move",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "section": "444444444444444444444444",
+      "sectionName": "Ready",
+      "after": "top",
+      "before": "bottom",
+      "afterName": "top",
+      "beforeName": "bottom"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "assign",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "member": "555555555555555555555555",
+      "memberName": "Sam"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "assign",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "member": "555555555555555555555555",
+      "memberName": "Sam"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "assign",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "member": "555555555555555555555555",
+      "memberName": "Sam"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "assign",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "member": "555555555555555555555555",
+      "memberName": "Sam"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "assign",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "member": "555555555555555555555555",
+      "memberName": "Sam"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "assign",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "member": "555555555555555555555555",
+      "memberName": "Sam",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "assign",
+    "input": {
+      "resource": "",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "member": "555555555555555555555555",
+      "memberName": "Sam"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "assign",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "member": "555555555555555555555555",
+      "memberName": "Sam"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "assign",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "member": "555555555555555555555555",
+      "memberName": "Sam"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "due",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "due": "2026-12-20T00:00:00Z"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "due",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "due": "2026-12-20T00:00:00Z"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "due",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "due": "2026-12-20T00:00:00Z"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "due",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "due": "2026-12-20T00:00:00Z"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "due",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "due": "2026-12-20T00:00:00Z"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "due",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "due": "2026-12-20T00:00:00Z",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "due",
+    "input": {
+      "resource": "",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "due": "2026-12-20T00:00:00Z"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "due",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "due": "2026-12-20T00:00:00Z"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "due",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release",
+      "due": "2026-12-20T00:00:00Z"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "complete",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "complete",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "complete",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "complete",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "complete",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "complete",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "complete",
+    "input": {
+      "resource": "",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "complete",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "complete",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "reopen",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "reopen",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "reopen",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "reopen",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "reopen",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "reopen",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "reopen",
+    "input": {
+      "resource": "",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "reopen",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "reopen",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "archive",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "archive",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "archive",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "archive",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "archive",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "trello",
+    "operation": "archive",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "archive",
+    "input": {
+      "resource": "",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "archive",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Release"
+        }
+      ],
+      "token": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "archive",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Release"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "detail",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "detail",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "detail",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "detail",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "detail",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "detail",
+    "input": {
+      "resource": "",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "detail",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "detail",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "detail",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "comments",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "comments",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "comments",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "comments",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "comments",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "comments",
+    "input": {
+      "resource": "",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "comments",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "comments",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "comments",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "members",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "query": "Sam"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "members",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "query": "Sam"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "members",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "query": "Sam"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "members",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "query": "Sam"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "members",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "query": "Sam",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "members",
+    "input": {
+      "resource": "",
+      "id": "100",
+      "query": "Sam"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "members",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "query": "Sam"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "members",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "query": "Sam"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "members",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "types",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "types",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "types",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "types",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "types",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "types",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "types",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "types",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "fields",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "fields",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "fields",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "fields",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "fields",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "fields",
+    "input": {
+      "resource": "",
+      "type": "1"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "fields",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "fields",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "fields",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "transitions",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "transitions",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "transitions",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "transitions",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "transitions",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "transitions",
+    "input": {
+      "resource": "",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "transitions",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "transitions",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "transitions",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "form",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "transition": "3"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "form",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "transition": "3"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "form",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "transition": "3"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "form",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "transition": "3"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "form",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "transition": "3",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "form",
+    "input": {
+      "resource": "",
+      "id": "100",
+      "transition": "3"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "form",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "transition": "3"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "form",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "transition": "3"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "form",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "create",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1",
+      "typeName": "Bug",
+      "title": "Review",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "create",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1",
+      "typeName": "Bug",
+      "title": "Review",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "create",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1",
+      "typeName": "Bug",
+      "title": "Review",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "create",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1",
+      "typeName": "Bug",
+      "title": "Review",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "create",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1",
+      "typeName": "Bug",
+      "title": "Review",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "create",
+    "input": {
+      "resource": "",
+      "type": "1",
+      "typeName": "Bug",
+      "title": "Review",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "create",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1",
+      "typeName": "Bug",
+      "title": "Review",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "create",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1",
+      "typeName": "Bug",
+      "title": "Review",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "create",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "type": "1",
+      "typeName": "Bug",
+      "title": "Review"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "comment",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "message": "Ready"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "comment",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "message": "Ready"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "comment",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "message": "Ready"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "comment",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "message": "Ready"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "comment",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "message": "Ready",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "comment",
+    "input": {
+      "resource": "",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "message": "Ready"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "comment",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "message": "Ready"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "comment",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "message": "Ready"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "comment",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "assign",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "member": "711:reader",
+      "memberName": "Sam"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "assign",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "member": "711:reader",
+      "memberName": "Sam"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "assign",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "member": "711:reader",
+      "memberName": "Sam"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "assign",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "member": "711:reader",
+      "memberName": "Sam"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "assign",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "member": "711:reader",
+      "memberName": "Sam",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "assign",
+    "input": {
+      "resource": "",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "member": "711:reader",
+      "memberName": "Sam"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "assign",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "member": "711:reader",
+      "memberName": "Sam"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "assign",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "member": "711:reader",
+      "memberName": "Sam"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "assign",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "member": "711:reader"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "due",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "due": "2026-12-31"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "due",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "due": "2026-12-31"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "due",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "due": "2026-12-31"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "due",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "due": "2026-12-31"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "due",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "due": "2026-12-31",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "due",
+    "input": {
+      "resource": "",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "due": "2026-12-31"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "due",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "due": "2026-12-31"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "due",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "due": "2026-12-31"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "due",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "transition",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "transition": "3",
+      "transitionName": "Resolve",
+      "from": "Open",
+      "to": "Done",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "jira",
+    "operation": "transition",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "transition": "3",
+      "transitionName": "Resolve",
+      "from": "Open",
+      "to": "Done",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "transition",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "transition": "3",
+      "transitionName": "Resolve",
+      "from": "Open",
+      "to": "Done",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "transition",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "transition": "3",
+      "transitionName": "Resolve",
+      "from": "Open",
+      "to": "Done",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "transition",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "transition": "3",
+      "transitionName": "Resolve",
+      "from": "Open",
+      "to": "Done",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "transition",
+    "input": {
+      "resource": "",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "transition": "3",
+      "transitionName": "Resolve",
+      "from": "Open",
+      "to": "Done",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "transition",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "transition": "3",
+      "transitionName": "Resolve",
+      "from": "Open",
+      "to": "Done",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "transition",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "transition": "3",
+      "transitionName": "Resolve",
+      "from": "Open",
+      "to": "Done",
+      "formVersion": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "transition",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "id": "100",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previous": "Review",
+      "transition": "3",
+      "transitionName": "Resolve",
+      "from": "Open",
+      "to": "Done"
+    },
+    "caller": "view",
+    "expect": "deny"
+  }
+]

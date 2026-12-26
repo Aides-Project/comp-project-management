@@ -1,16 +1,36 @@
 {
   "schemaVersion": 1,
   "id": "project-management",
-  "name": "project-management",
+  "name": "Project Management",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Review project tasks across Asana, Trello and Jira.",
+  "minAidesVersion": "0.8.3",
+  "description": "Track work and review changes to Asana tasks, Trello cards and Jira issues.",
   "license": "MIT",
-  "skills": [
+  "keywords": [
+    "Asana",
+    "Trello",
+    "Jira",
+    "Kanban",
+    "任务",
+    "看板",
+    "项目管理",
+    "工作流"
+  ],
+  "connectors": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "asana",
+      "name": "Asana",
+      "entry": "connector/asana.json"
+    },
+    {
+      "id": "trello",
+      "name": "Trello",
+      "entry": "connector/trello.json"
+    },
+    {
+      "id": "jira",
+      "name": "Jira Cloud",
+      "entry": "connector/jira.json"
     }
   ]
 }
