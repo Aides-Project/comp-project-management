@@ -1,0 +1,167 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.trello.name",
+  "accessibility": "@l10n:widget.trello.name",
+  "target": "trello",
+  "emptyState": "@l10n:tile.empty",
+  "errorState": "@l10n:tile.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "minLength": 56,
+        "maxLength": 56,
+        "format": "resource",
+        "title": "@l10n:tile.trello.resource",
+        "description": "@l10n:tile.trello.hint"
+      },
+      "zone": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "default": "UTC",
+        "title": "@l10n:tile.zone",
+        "description": "@l10n:tile.zoneHint"
+      }
+    },
+    "required": [
+      "resource",
+      "zone"
+    ],
+    "additionalProperties": false
+  },
+  "dataSources": [
+    {
+      "id": "cards",
+      "operation": "cards",
+      "name": "@l10n:widget.trello.name",
+      "input": {
+        "resource": "$state.resource",
+        "period": "upcoming",
+        "zone": "$state.zone"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:tile.board"
+        },
+        {
+          "type": "text",
+          "source": "cards",
+          "fields": [
+            "project"
+          ],
+          "columns": {
+            "project": {
+              "label": "@l10n:tile.board"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "binding",
+      "id": "resource",
+      "title": "@l10n:tile.trello.resource"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:tile.window",
+      "arguments": {
+        "zone": "$state.zone"
+      }
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:tile.checked"
+        },
+        {
+          "type": "text",
+          "source": "cards",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:tile.checked",
+              "format": "dateTime",
+              "timeZone": "UTC"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "source": "cards",
+      "fields": [
+        "title",
+        "due",
+        "sectionName",
+        "updated",
+        "id"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:tile.trello.title"
+        },
+        "due": {
+          "label": "@l10n:tile.due",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "sectionName": {
+          "label": "@l10n:tile.list",
+          "detail": true
+        },
+        "updated": {
+          "label": "@l10n:tile.updated",
+          "format": "dateTime",
+          "timeZone": "UTC",
+          "detail": true
+        },
+        "id": {
+          "label": "@l10n:tile.id",
+          "detail": true
+        }
+      }
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:tile.retry"
+        },
+        {
+          "type": "text",
+          "source": "cards",
+          "fields": [
+            "retryAfter"
+          ],
+          "columns": {
+            "retryAfter": {
+              "label": "@l10n:tile.retry",
+              "format": "decimal",
+              "scale": 0,
+              "unit": "@l10n:tile.seconds"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:tile.more"
+    }
+  ]
+}
