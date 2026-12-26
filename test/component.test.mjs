@@ -138,3 +138,41 @@ test('the same three source bindings work independently across pages, widgets an
     }
   }
 })
+
+for (const [language, board, unavailable] of [
+  ['en', /private (Trello )?board/i, /unavailable/i],
+  ['zh-Hans', /私人看板/, /暂不可用|暂时无法登录/]
+]) {
+  test(language + ' limits discovery to private Trello boards and identifies unavailable sources', () => {
+    const messages = read('locales/' + language + '.json')
+    const copy = ref => messages[ref.slice('@l10n:'.length)]
+    const [skill] = manifest.skills
+    const description = messages['component.description']
+    assert.match(description, board)
+    assert.match(description, /Power-Up/)
+    assert.match(description, /member token|成员令牌/)
+    assert.doesNotMatch([description, ...manifest.keywords, ...skill.aliases, ...skill.examples].join(' '), /Asana|Jira/i)
+    assert.match(skill.examples[language === 'en' ? 0 : 1], board)
+    for (const {id, name} of manifest.connectors) {
+      const supported = id === 'trello'
+      const expected = supported ? board : unavailable
+      const key = 'connector.' + id
+      if (language === 'en') assert.equal(name, messages[key + '.name'])
+      if (!supported) assert.match(messages[key + '.name'], unavailable)
+      assert.match(messages[key + '.resourceHint'], expected)
+      for (const group of [manifest.views, manifest.widgets]) {
+        const page = read(group.find(row => row.id === id).entry)
+        if (!supported) assert.match(copy(page.title), unavailable)
+        for (const ref of [page.emptyState, page.errorState]) {
+          assert.match(copy(ref), expected)
+          if (!supported) assert.match(copy(ref), /OAuth/)
+        }
+        if (page.configuration) {
+          assert.match(copy(page.configuration.properties.resource.description), expected)
+        } else {
+          assert.ok(page.layout.some(node => node.text === '@l10n:' + key + '.resourceHint'))
+        }
+      }
+    }
+  })
+}

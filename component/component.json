@@ -4,22 +4,22 @@
   "name": "Project Management",
   "version": "1.0.0",
   "minAidesVersion": "0.8.3",
-  "description": "Track work and review changes to Asana tasks, Trello cards and Jira issues.",
+  "description": "Review deadlines and card moves on private Trello boards with your authorized Power-Up key and member token.",
   "license": "MIT",
   "keywords": [
-    "Asana",
     "Trello",
-    "Jira",
     "Kanban",
-    "任务",
+    "cards",
+    "deadlines",
+    "卡片",
     "看板",
     "项目管理",
-    "工作流"
+    "期限"
   ],
   "connectors": [
     {
       "id": "asana",
-      "name": "Asana",
+      "name": "Asana (unavailable)",
       "entry": "connector/asana.json"
     },
     {
@@ -29,14 +29,14 @@
     },
     {
       "id": "jira",
-      "name": "Jira Cloud",
+      "name": "Jira Cloud (unavailable)",
       "entry": "connector/jira.json"
     }
   ],
   "views": [
     {
       "id": "asana",
-      "name": "Asana tasks",
+      "name": "Asana tasks (unavailable)",
       "entry": "views/asana.json",
       "requires": [
         "connector:asana"
@@ -52,7 +52,7 @@
     },
     {
       "id": "jira",
-      "name": "Jira issues",
+      "name": "Jira issues (unavailable)",
       "entry": "views/jira.json",
       "requires": [
         "connector:jira"
@@ -62,7 +62,7 @@
   "widgets": [
     {
       "id": "asana",
-      "name": "Asana deadlines",
+      "name": "Asana deadlines (unavailable)",
       "entry": "widgets/asana.json",
       "requires": [
         "connector:asana"
@@ -78,7 +78,7 @@
     },
     {
       "id": "jira",
-      "name": "Jira deadlines",
+      "name": "Jira deadlines (unavailable)",
       "entry": "widgets/jira.json",
       "requires": [
         "connector:jira"
@@ -91,15 +91,14 @@
       "name": "Review deadlines and card moves",
       "entry": "skills/project-management/SKILL.md",
       "aliases": [
-        "Asana tasks",
+        "Trello deadlines",
         "Trello card moves",
-        "Jira issues",
-        "项目期限",
+        "Trello 卡片期限",
         "移动 Trello 卡片"
       ],
       "examples": [
-        "List my work due by Friday and move only the Trello card I select.",
-        "列出我周五前到期的工作，只移动我选中的 Trello 卡片。"
+        "Show my cards due by Friday on a private Trello board and move only the card I select.",
+        "查看 Trello 私人看板上我周五前到期的卡片，只移动我选中的那张。"
       ]
     }
   ]

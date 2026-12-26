@@ -2,8 +2,8 @@
   "presentationVersion": 4,
   "title": "@l10n:view.jira.name",
   "accessibility": "@l10n:view.jira.name",
-  "emptyState": "@l10n:page.empty",
-  "errorState": "@l10n:page.error",
+  "emptyState": "@l10n:page.pending.empty",
+  "errorState": "@l10n:page.pending.error",
   "state": {
     "resource": "",
     "period": "upcoming",
@@ -928,7 +928,7 @@
     },
     {
       "type": "text",
-      "text": "@l10n:page.recover"
+      "text": "@l10n:page.pending.recover"
     }
   ]
 }
