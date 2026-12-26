@@ -4901,5 +4901,634 @@
     },
     "caller": "view",
     "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "caller": "widget",
+    "input": {
+      "resource": "asana.12001.12002",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "items": [
+        {
+          "id": "41",
+          "title": "Review · 验收",
+          "updated": "2026-12-25T12:00:00Z",
+          "due": "2026-12-27",
+          "dueKind": "day"
+        },
+        {
+          "id": "42",
+          "title": "Review · 验收",
+          "updated": "2026-12-25T12:00:00Z",
+          "due": "2026-12-26T16:05:00Z",
+          "dueKind": "time"
+        }
+      ],
+      "asOf": "2026-12-26T12:02:03Z",
+      "project": "Review"
+    }
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "caller": "widget",
+    "input": {
+      "resource": "asana.12001.12002",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "empty",
+      "items": [],
+      "asOf": "2026-12-26T12:02:03Z",
+      "project": "Review"
+    }
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "caller": "widget",
+    "input": {
+      "resource": "asana.12001.12002",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "partial",
+      "items": [
+        {
+          "id": "41",
+          "title": "Review · 验收",
+          "updated": "2026-12-25T12:00:00Z",
+          "due": "2026-12-27",
+          "dueKind": "day"
+        },
+        {
+          "id": "42",
+          "title": "Review · 验收",
+          "updated": "2026-12-25T12:00:00Z",
+          "due": "2026-12-26T16:05:00Z",
+          "dueKind": "time"
+        }
+      ],
+      "asOf": "2026-12-26T12:02:03Z",
+      "project": "Review"
+    }
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "caller": "widget",
+    "input": {
+      "resource": "asana.12001.12002",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "offline",
+      "items": []
+    }
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "caller": "widget",
+    "input": {
+      "resource": "asana.12001.12002",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 90
+    }
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "caller": "widget",
+    "input": {
+      "resource": "asana.12001.12002",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "complete",
+      "items": []
+    }
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "caller": "widget",
+    "input": {
+      "resource": "asana.12001.12002",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "empty"
+    }
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "caller": "widget",
+    "input": {
+      "resource": "asana.12001.12002",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "asana.12001.12002",
+      "status": "ok",
+      "items": [
+        {
+          "id": "41",
+          "title": "Review · 验收",
+          "updated": "2026-12-25T12:00:00Z",
+          "due": "2026-12-27",
+          "dueKind": "unsupported"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "caller": "widget",
+    "input": {
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "caller": "widget",
+    "input": {
+      "resource": "asana.12001.12002",
+      "zone": 42,
+      "period": "upcoming"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "caller": "widget",
+    "input": {
+      "resource": "asana.12001.12002",
+      "zone": "Asia/Shanghai",
+      "period": "expired"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "asana",
+    "operation": "tasks",
+    "caller": "widget",
+    "input": {
+      "resource": "asana.12001.12002",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "caller": "widget",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "status": "ok",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Review · 验收",
+          "updated": "2026-12-25T12:00:00Z",
+          "due": "2026-12-26T16:05:00Z",
+          "dueKind": "time",
+          "sectionName": "Backlog"
+        }
+      ],
+      "asOf": "2026-12-26T12:02:03Z",
+      "project": "Review"
+    }
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "caller": "widget",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "status": "empty",
+      "items": [],
+      "asOf": "2026-12-26T12:02:03Z",
+      "project": "Review"
+    }
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "caller": "widget",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "status": "partial",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Review · 验收",
+          "updated": "2026-12-25T12:00:00Z",
+          "due": "2026-12-26T16:05:00Z",
+          "dueKind": "time",
+          "sectionName": "Backlog"
+        }
+      ],
+      "asOf": "2026-12-26T12:02:03Z",
+      "project": "Review"
+    }
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "caller": "widget",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "status": "offline",
+      "items": []
+    }
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "caller": "widget",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 90
+    }
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "caller": "widget",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "status": "complete",
+      "items": []
+    }
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "caller": "widget",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "status": "empty"
+    }
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "caller": "widget",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "status": "ok",
+      "items": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Review · 验收",
+          "updated": "2026-12-25T12:00:00Z",
+          "due": "2026-12-26T16:05:00Z",
+          "dueKind": "unsupported",
+          "sectionName": "Backlog"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "caller": "widget",
+    "input": {
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "caller": "widget",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "zone": 42,
+      "period": "upcoming"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "caller": "widget",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "zone": "Asia/Shanghai",
+      "period": "expired"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "trello",
+    "operation": "cards",
+    "caller": "widget",
+    "input": {
+      "resource": "trello.111111111111111111111111.222222222222222222222222",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "status": "ok",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review · 验收",
+          "updated": "2026-12-25T12:00:00Z",
+          "due": "2026-12-27",
+          "dueKind": "day",
+          "key": "PM-7",
+          "state": "In progress"
+        }
+      ],
+      "asOf": "2026-12-26T12:02:03Z",
+      "project": "Review"
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "status": "empty",
+      "items": [],
+      "asOf": "2026-12-26T12:02:03Z",
+      "project": "Review"
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "status": "partial",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review · 验收",
+          "updated": "2026-12-25T12:00:00Z",
+          "due": "2026-12-27",
+          "dueKind": "day",
+          "key": "PM-7",
+          "state": "In progress"
+        }
+      ],
+      "asOf": "2026-12-26T12:02:03Z",
+      "project": "Review"
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "status": "offline",
+      "items": []
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "status": "rateLimited",
+      "items": [],
+      "retryAfter": 90
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "status": "complete",
+      "items": []
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "status": "empty"
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "deny",
+    "output": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "status": "ok",
+      "items": [
+        {
+          "id": "100",
+          "title": "Review · 验收",
+          "updated": "2026-12-25T12:00:00Z",
+          "due": "2026-12-27",
+          "dueKind": "unsupported",
+          "key": "PM-7",
+          "state": "In progress"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "zone": "Asia/Shanghai",
+      "period": "upcoming"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "zone": 42,
+      "period": "upcoming"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "zone": "Asia/Shanghai",
+      "period": "expired"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "jira",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "resource": "jira.12345678-9abc-4def-8877-123456789012.10",
+      "zone": "Asia/Shanghai",
+      "period": "upcoming",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
   }
 ]

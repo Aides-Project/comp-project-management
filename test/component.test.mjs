@@ -107,3 +107,34 @@ for (const {id, entry} of manifest.connectors) {
     }
   })
 }
+
+test('the same three source bindings work independently across pages, widgets and both locales', () => {
+  const en = read('locales/en.json')
+  const zh = read('locales/zh-Hans.json')
+  assert.deepEqual(Object.keys(en).sort(), Object.keys(zh).sort())
+  assert.equal(en['component.description'], manifest.description)
+  for (const group of ['views', 'widgets']) {
+    assert.deepEqual(manifest[group].map(row => row.id).sort(), Object.keys(sources).sort())
+    for (const {id, name, entry, requires} of manifest[group]) {
+      const page = read(entry)
+      const key = group.slice(0, -1) + '.' + id + '.name'
+      assert.equal(page.title, '@l10n:' + key)
+      assert.equal(name, en[key])
+      assert.match(zh[key], /\p{Script=Han}/u)
+      assert.deepEqual(requires, ['connector:' + id])
+      for (const locale of [en, zh]) assert.ok(locale['connector.' + id + '.resourceHint'].includes(id + '.'))
+      if (group === 'views') continue
+      const view = read(manifest.views.find(row => row.id === page.target).entry)
+      const [list] = page.dataSources
+      assert.equal(page.target, id)
+      assert.equal(list.input.period, view.state.period)
+      assert.equal(list.input.resource, '$state.resource')
+      assert.equal(list.input.zone, '$state.zone')
+      assert.ok(view.actions.some(action => action.operation === list.operation))
+      const cases = fixtures.filter(f => f.connector === id && f.operation === list.operation && f.caller === 'widget')
+      const states = cases.filter(f => f.expect === 'accept' && f.output).map(f => f.output.status)
+      assert.deepEqual(new Set(states), new Set(['ok', 'partial', 'empty', 'offline', 'rateLimited']))
+      assert.ok(cases.some(f => f.expect === 'deny' && !f.input.resource))
+    }
+  }
+})
