@@ -78,11 +78,37 @@
       }
     },
     {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:tile.checked"
+        },
+        {
+          "type": "text",
+          "source": "cards",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:tile.checked",
+              "format": "dateTime",
+              "timeZone": "UTC"
+            }
+          }
+        }
+      ]
+    },
+    {
       "type": "list",
       "source": "cards",
       "fields": [
         "title",
-        "due"
+        "due",
+        "sectionName",
+        "updated",
+        "id"
       ],
       "columns": {
         "title": {
@@ -92,8 +118,50 @@
           "label": "@l10n:tile.due",
           "format": "dateTime",
           "timeZone": "UTC"
+        },
+        "sectionName": {
+          "label": "@l10n:tile.list",
+          "detail": true
+        },
+        "updated": {
+          "label": "@l10n:tile.updated",
+          "format": "dateTime",
+          "timeZone": "UTC",
+          "detail": true
+        },
+        "id": {
+          "label": "@l10n:tile.id",
+          "detail": true
         }
       }
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:tile.retry"
+        },
+        {
+          "type": "text",
+          "source": "cards",
+          "fields": [
+            "retryAfter"
+          ],
+          "columns": {
+            "retryAfter": {
+              "label": "@l10n:tile.retry",
+              "format": "decimal",
+              "scale": 0,
+              "unit": "@l10n:tile.seconds"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:tile.more"
     }
   ]
 }

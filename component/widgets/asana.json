@@ -78,11 +78,36 @@
       }
     },
     {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:tile.checked"
+        },
+        {
+          "type": "text",
+          "source": "tasks",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:tile.checked",
+              "format": "dateTime",
+              "timeZone": "UTC"
+            }
+          }
+        }
+      ]
+    },
+    {
       "type": "list",
       "source": "tasks",
       "fields": [
         "title",
-        "due"
+        "due",
+        "updated",
+        "id"
       ],
       "columns": {
         "title": {
@@ -91,8 +116,46 @@
         "due": {
           "label": "@l10n:tile.due",
           "format": "text"
+        },
+        "updated": {
+          "label": "@l10n:tile.updated",
+          "format": "dateTime",
+          "timeZone": "UTC",
+          "detail": true
+        },
+        "id": {
+          "label": "@l10n:tile.id",
+          "detail": true
         }
       }
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:tile.retry"
+        },
+        {
+          "type": "text",
+          "source": "tasks",
+          "fields": [
+            "retryAfter"
+          ],
+          "columns": {
+            "retryAfter": {
+              "label": "@l10n:tile.retry",
+              "format": "decimal",
+              "scale": 0,
+              "unit": "@l10n:tile.seconds"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:tile.more"
     }
   ]
 }

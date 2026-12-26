@@ -59,4 +59,58 @@ for (const [id, operation] of Object.entries(lists)) {
       assert.deepEqual(input, { resource, period: 'upcoming', zone })
     }
   })
+
+  test(id + ' shows deadline precision, row identity and freshness without personal or write fields', () => {
+    const rows = nodes.filter(node => node.type === 'list')
+    assert.equal(rows.length, 1)
+    const [list] = rows
+    const extras = id === 'jira' ? ['key', 'state'] : id === 'trello' ? ['sectionName'] : []
+    assert.deepEqual(list.fields, ['title', 'due', ...extras, 'updated', 'id'])
+    assert.deepEqual(Object.keys(list.columns), list.fields)
+    for (const key of list.fields) {
+      assert.ok(op.output.properties.items.items.properties[key])
+      assert.match(list.columns[key].label, /^@l10n:tile\./)
+      assert.equal(Boolean(list.columns[key].detail), !['title', 'due', 'key'].includes(key))
+    }
+    const due = list.columns.due
+    // Asana can mix civil days and instants in one response. Preserve the
+    // original ISO date or explicit offset instead of inventing a midnight.
+    assert.equal(due.format, { asana: 'text', trello: 'dateTime', jira: 'date' }[id])
+    assert.equal(due.timeZone, id === 'trello' ? 'UTC' : undefined)
+    assert.equal(list.columns.updated.format, 'dateTime')
+    assert.equal(list.columns.updated.timeZone, 'UTC')
+    const same = { title: 'Review', updated: '2026-12-26T12:00:00Z', link: 'private', memberName: 'private' }
+    const dates = id === 'asana' ? ['2026-12-27', '2026-12-26T16:05:00Z'] :
+      id === 'trello' ? ['2026-12-26T16:05:00Z', '2026-12-27T00:05:00+08:00'] : ['2026-12-27', '2026-12-27']
+    const records = dates.map((due, i) => ({ ...same, id: String(i + 1), due }))
+    const projected = records.map(row => Object.fromEntries(list.fields.map(key => [key, row[key]])))
+    assert.deepEqual(projected.map(row => row.id), ['1', '2'])
+    assert.deepEqual(projected.map(row => row.due), dates)
+    assert.doesNotMatch(JSON.stringify(projected), /private/)
+  })
+
+  test(id + ' keeps missing check times and source retry delays separate from empty results', () => {
+    const labels = nodes.filter(node => node.source && node.type === 'text')
+    assert.deepEqual(labels.map(node => node.fields), [['project'], ['asOf'], ['retryAfter']])
+    for (const node of labels) {
+      const [key] = node.fields
+      assert.ok(op.output.properties[key])
+      assert.match(node.columns[key].label, /^@l10n:tile\./)
+    }
+    assert.deepEqual(labels[1].columns.asOf, { label: '@l10n:tile.checked', format: 'dateTime', timeZone: 'UTC' })
+    assert.deepEqual(labels[2].columns.retryAfter, {
+      label: '@l10n:tile.retry', format: 'decimal', scale: 0, unit: '@l10n:tile.seconds'
+    })
+    // Connected-account warnings are rendered by the native dashboard from
+    // status. Missing values must never use a row or configured time as a default.
+    const statuses = ['empty', 'offline', 'ok', 'partial', 'rateLimited']
+    assert.deepEqual(op.output.properties.status.enum.toSorted(), statuses)
+    assert.equal(widget.emptyState, '@l10n:tile.empty')
+    assert.equal(widget.errorState, '@l10n:tile.error')
+    assert.equal(nodes.find(n => n.text === '@l10n:tile.more').type, 'text')
+    for (const node of nodes) {
+      if (node.arguments) assert.deepEqual(node.arguments, { zone: '$state.zone' })
+      if (node.text) assert.match(node.text, /^@l10n:tile\./)
+    }
+  })
 }
