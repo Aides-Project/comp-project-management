@@ -1,16 +1,106 @@
 {
   "schemaVersion": 1,
   "id": "project-management",
-  "name": "project-management",
+  "name": "Project Management",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Review project tasks across Asana, Trello and Jira.",
+  "minAidesVersion": "0.8.3",
+  "description": "Track work and review changes to Asana tasks, Trello cards and Jira issues.",
   "license": "MIT",
+  "keywords": [
+    "Asana",
+    "Trello",
+    "Jira",
+    "Kanban",
+    "任务",
+    "看板",
+    "项目管理",
+    "工作流"
+  ],
+  "connectors": [
+    {
+      "id": "asana",
+      "name": "Asana",
+      "entry": "connector/asana.json"
+    },
+    {
+      "id": "trello",
+      "name": "Trello",
+      "entry": "connector/trello.json"
+    },
+    {
+      "id": "jira",
+      "name": "Jira Cloud",
+      "entry": "connector/jira.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "asana",
+      "name": "Asana tasks",
+      "entry": "views/asana.json",
+      "requires": [
+        "connector:asana"
+      ]
+    },
+    {
+      "id": "trello",
+      "name": "Trello cards",
+      "entry": "views/trello.json",
+      "requires": [
+        "connector:trello"
+      ]
+    },
+    {
+      "id": "jira",
+      "name": "Jira issues",
+      "entry": "views/jira.json",
+      "requires": [
+        "connector:jira"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "asana",
+      "name": "Asana deadlines",
+      "entry": "widgets/asana.json",
+      "requires": [
+        "connector:asana"
+      ]
+    },
+    {
+      "id": "trello",
+      "name": "Trello deadlines",
+      "entry": "widgets/trello.json",
+      "requires": [
+        "connector:trello"
+      ]
+    },
+    {
+      "id": "jira",
+      "name": "Jira deadlines",
+      "entry": "widgets/jira.json",
+      "requires": [
+        "connector:jira"
+      ]
+    }
+  ],
   "skills": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "project-management",
+      "name": "Review deadlines and card moves",
+      "entry": "skills/project-management/SKILL.md",
+      "aliases": [
+        "Asana tasks",
+        "Trello card moves",
+        "Jira issues",
+        "项目期限",
+        "移动 Trello 卡片"
+      ],
+      "examples": [
+        "List my work due by Friday and move only the Trello card I select.",
+        "列出我周五前到期的工作，只移动我选中的 Trello 卡片。"
+      ]
     }
   ]
 }
