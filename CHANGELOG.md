@@ -4,8 +4,7 @@
 
 ### Added
 
-- Review Asana tasks, Trello cards and Jira Cloud issues with separate accounts, project filters and upcoming deadlines.
-- Check shared Asana tasks, preview neighboring Trello cards and inspect current Jira workflow fields before making a change.
+- Filter Trello cards by member and due date. Review upcoming deadlines and preview neighboring cards before a move.
 
 ### Security
 
@@ -13,4 +12,4 @@
 
 ### Upgrade
 
-- For the first setup, connect each required source separately. Select projects or boards and review permissions before enabling changes. Asana and Jira sign-in require approved host configuration.
+- Start with one Trello board and an authorized Power-Up key and member token. Check read permissions before enabling changes. Asana and Jira sign-in remain unavailable pending separate approvals.
