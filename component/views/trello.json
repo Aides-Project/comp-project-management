@@ -1,0 +1,459 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.trello.name",
+  "accessibility": "@l10n:view.trello.name",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": {
+    "resource": "",
+    "period": "upcoming",
+    "zone": "UTC",
+    "page": "1",
+    "filters": false,
+    "selected": false,
+    "through": "",
+    "section": "",
+    "member": "",
+    "id": "",
+    "after": ""
+  },
+  "actions": [
+    {
+      "id": "cards",
+      "operation": "cards",
+      "name": "@l10n:page.trello.action.cards",
+      "input": {
+        "resource": "$state.resource",
+        "period": "$state.period",
+        "through": "$state.through",
+        "section": "$state.section",
+        "member": "$state.member",
+        "zone": "$state.zone",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "sections",
+      "operation": "sections",
+      "name": "@l10n:page.trello.action.sections",
+      "input": {
+        "resource": "$state.resource"
+      }
+    },
+    {
+      "id": "members",
+      "operation": "members",
+      "name": "@l10n:page.trello.action.members",
+      "input": {
+        "resource": "$state.resource"
+      }
+    },
+    {
+      "id": "detail",
+      "operation": "detail",
+      "name": "@l10n:page.trello.action.detail",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id"
+      }
+    },
+    {
+      "id": "comments",
+      "operation": "comments",
+      "name": "@l10n:page.trello.action.comments",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id"
+      }
+    },
+    {
+      "id": "placement",
+      "operation": "placement",
+      "name": "@l10n:page.trello.action.placement",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id",
+        "section": "$state.section",
+        "after": "$state.after"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:page.binding"
+    },
+    {
+      "type": "input",
+      "id": "resource",
+      "title": "@l10n:page.trello.resource",
+      "required": true
+    },
+    {
+      "type": "text",
+      "text": "@l10n:connector.trello.resourceHint"
+    },
+    {
+      "type": "segmented",
+      "id": "period",
+      "title": "@l10n:page.period",
+      "required": true,
+      "options": [
+        "mine",
+        "upcoming",
+        "all"
+      ],
+      "optionLabels": [
+        "@l10n:page.mine",
+        "@l10n:page.upcoming",
+        "@l10n:page.all"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.horizon",
+      "arguments": {
+        "zone": "$state.zone",
+        "page": "$state.page"
+      }
+    },
+    {
+      "type": "toggle",
+      "id": "filters",
+      "title": "@l10n:page.filters"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:page.criteria",
+      "children": [
+        {
+          "type": "input",
+          "id": "member",
+          "title": "@l10n:page.filter.member"
+        },
+        {
+          "type": "input",
+          "id": "through",
+          "title": "@l10n:page.filter.through"
+        },
+        {
+          "type": "input",
+          "id": "zone",
+          "title": "@l10n:page.filter.zone",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "page",
+          "title": "@l10n:page.filter.page40",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "section",
+          "title": "@l10n:page.trello.filter.section"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.trello.action.sections",
+          "action": "sections"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.trello.action.members",
+          "action": "members"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.filter.guide"
+        }
+      ],
+      "visibleWhen": "filters"
+    },
+    {
+      "type": "button",
+      "title": "@l10n:page.trello.action.cards",
+      "action": "cards"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.trello.select"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.dates"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.trello.drag"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:page.selected",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:page.target",
+          "arguments": {
+            "id": "$state.id",
+            "title": "$state.previous",
+            "resource": "$state.resource"
+          }
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.trello.action.detail",
+          "action": "detail"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.trello.action.comments",
+          "action": "comments"
+        }
+      ],
+      "visibleWhen": "selected"
+    },
+    {
+      "type": "result",
+      "action": "cards",
+      "title": "@l10n:page.trello.action.cards",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "sectionName",
+        "labels",
+        "memberName",
+        "state",
+        "due",
+        "dueKind",
+        "updated",
+        "link",
+        "version"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "sectionName": {
+          "label": "@l10n:page.column.listName"
+        },
+        "labels": {
+          "label": "@l10n:page.column.labels"
+        },
+        "memberName": {
+          "label": "@l10n:page.column.members"
+        },
+        "state": {
+          "label": "@l10n:page.column.state"
+        },
+        "due": {
+          "label": "@l10n:page.column.due"
+        },
+        "dueKind": {
+          "label": "@l10n:page.column.dueKind"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        },
+        "version": {
+          "label": "@l10n:page.column.version"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "detail",
+      "title": "@l10n:page.trello.action.detail",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "sectionName",
+        "section",
+        "labels",
+        "memberName",
+        "member",
+        "due",
+        "dueKind",
+        "completed",
+        "checklist",
+        "updated",
+        "link",
+        "version"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "state": {
+          "label": "@l10n:page.column.state"
+        },
+        "sectionName": {
+          "label": "@l10n:page.column.listName"
+        },
+        "section": {
+          "label": "@l10n:page.column.listID"
+        },
+        "labels": {
+          "label": "@l10n:page.column.labels"
+        },
+        "memberName": {
+          "label": "@l10n:page.column.members"
+        },
+        "member": {
+          "label": "@l10n:page.column.memberIDs"
+        },
+        "due": {
+          "label": "@l10n:page.column.due"
+        },
+        "dueKind": {
+          "label": "@l10n:page.column.dueKind"
+        },
+        "completed": {
+          "label": "@l10n:page.column.completed"
+        },
+        "checklist": {
+          "label": "@l10n:page.column.checklist"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        },
+        "version": {
+          "label": "@l10n:page.column.version"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "comments",
+      "title": "@l10n:page.trello.action.comments",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "updated",
+        "link"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.message"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "sections",
+      "title": "@l10n:page.trello.action.sections",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "title"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "title": {
+          "label": "@l10n:page.column.name"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "members",
+      "title": "@l10n:page.trello.action.members",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "title"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "title": {
+          "label": "@l10n:page.column.name"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "placement",
+      "title": "@l10n:page.trello.action.placement",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "title",
+        "previous",
+        "section",
+        "sectionName",
+        "afterName",
+        "after",
+        "beforeName",
+        "before"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "previous": {
+          "label": "@l10n:page.column.previous"
+        },
+        "section": {
+          "label": "@l10n:page.column.listID"
+        },
+        "sectionName": {
+          "label": "@l10n:page.column.listName"
+        },
+        "afterName": {
+          "label": "@l10n:page.column.afterName"
+        },
+        "after": {
+          "label": "@l10n:page.column.after"
+        },
+        "beforeName": {
+          "label": "@l10n:page.column.beforeName"
+        },
+        "before": {
+          "label": "@l10n:page.column.before"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.recover"
+    }
+  ]
+}

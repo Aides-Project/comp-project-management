@@ -1,0 +1,496 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.jira.name",
+  "accessibility": "@l10n:view.jira.name",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": {
+    "resource": "",
+    "period": "upcoming",
+    "zone": "UTC",
+    "page": "1",
+    "filters": false,
+    "selected": false,
+    "member": "",
+    "through": "",
+    "id": "",
+    "query": "",
+    "type": "",
+    "transition": ""
+  },
+  "actions": [
+    {
+      "id": "issues",
+      "operation": "issues",
+      "name": "@l10n:page.jira.action.issues",
+      "input": {
+        "resource": "$state.resource",
+        "period": "$state.period",
+        "member": "$state.member",
+        "through": "$state.through",
+        "page": "$state.page",
+        "zone": "$state.zone"
+      }
+    },
+    {
+      "id": "detail",
+      "operation": "detail",
+      "name": "@l10n:page.jira.action.detail",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id"
+      }
+    },
+    {
+      "id": "comments",
+      "operation": "comments",
+      "name": "@l10n:page.jira.action.comments",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id"
+      }
+    },
+    {
+      "id": "members",
+      "operation": "members",
+      "name": "@l10n:page.jira.action.members",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id",
+        "query": "$state.query"
+      }
+    },
+    {
+      "id": "types",
+      "operation": "types",
+      "name": "@l10n:page.jira.action.types",
+      "input": {
+        "resource": "$state.resource"
+      }
+    },
+    {
+      "id": "fields",
+      "operation": "fields",
+      "name": "@l10n:page.jira.action.fields",
+      "input": {
+        "resource": "$state.resource",
+        "type": "$state.type"
+      }
+    },
+    {
+      "id": "transitions",
+      "operation": "transitions",
+      "name": "@l10n:page.jira.action.transitions",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id"
+      }
+    },
+    {
+      "id": "form",
+      "operation": "form",
+      "name": "@l10n:page.jira.action.form",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$state.id",
+        "transition": "$state.transition"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:page.binding"
+    },
+    {
+      "type": "input",
+      "id": "resource",
+      "title": "@l10n:page.jira.resource",
+      "required": true
+    },
+    {
+      "type": "text",
+      "text": "@l10n:connector.jira.resourceHint"
+    },
+    {
+      "type": "segmented",
+      "id": "period",
+      "title": "@l10n:page.period",
+      "required": true,
+      "options": [
+        "mine",
+        "upcoming",
+        "all"
+      ],
+      "optionLabels": [
+        "@l10n:page.mine",
+        "@l10n:page.upcoming",
+        "@l10n:page.all"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.horizon",
+      "arguments": {
+        "zone": "$state.zone",
+        "page": "$state.page"
+      }
+    },
+    {
+      "type": "toggle",
+      "id": "filters",
+      "title": "@l10n:page.filters"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:page.criteria",
+      "children": [
+        {
+          "type": "input",
+          "id": "member",
+          "title": "@l10n:page.filter.member"
+        },
+        {
+          "type": "input",
+          "id": "through",
+          "title": "@l10n:page.filter.through"
+        },
+        {
+          "type": "input",
+          "id": "zone",
+          "title": "@l10n:page.filter.zone",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "page",
+          "title": "@l10n:page.filter.page10",
+          "required": true
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.filter.guide"
+        }
+      ],
+      "visibleWhen": "filters"
+    },
+    {
+      "type": "button",
+      "title": "@l10n:page.jira.action.issues",
+      "action": "issues"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.jira.select"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.dates"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.jira.workflow"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:page.selected",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:page.target",
+          "arguments": {
+            "id": "$state.id",
+            "title": "$state.previous",
+            "resource": "$state.resource"
+          }
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.jira.action.detail",
+          "action": "detail"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.jira.action.comments",
+          "action": "comments"
+        },
+        {
+          "type": "input",
+          "id": "query",
+          "title": "@l10n:page.jira.search",
+          "required": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.jira.action.members",
+          "action": "members"
+        }
+      ],
+      "visibleWhen": "selected"
+    },
+    {
+      "type": "result",
+      "action": "issues",
+      "title": "@l10n:page.jira.action.issues",
+      "itemsKey": "items",
+      "fields": [
+        "key",
+        "title",
+        "id",
+        "typeName",
+        "state",
+        "memberName",
+        "due",
+        "dueKind",
+        "updated",
+        "link",
+        "version"
+      ],
+      "columns": {
+        "key": {
+          "label": "@l10n:page.column.key"
+        },
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "typeName": {
+          "label": "@l10n:page.column.typeName"
+        },
+        "state": {
+          "label": "@l10n:page.column.state"
+        },
+        "memberName": {
+          "label": "@l10n:page.column.memberName"
+        },
+        "due": {
+          "label": "@l10n:page.column.due"
+        },
+        "dueKind": {
+          "label": "@l10n:page.column.dueKind"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        },
+        "version": {
+          "label": "@l10n:page.column.version"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "detail",
+      "title": "@l10n:page.jira.action.detail",
+      "itemsKey": "items",
+      "fields": [
+        "key",
+        "title",
+        "id",
+        "state",
+        "typeName",
+        "memberName",
+        "member",
+        "due",
+        "dueKind",
+        "mine",
+        "updated",
+        "link",
+        "version"
+      ],
+      "columns": {
+        "key": {
+          "label": "@l10n:page.column.key"
+        },
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "state": {
+          "label": "@l10n:page.column.state"
+        },
+        "typeName": {
+          "label": "@l10n:page.column.typeName"
+        },
+        "memberName": {
+          "label": "@l10n:page.column.memberName"
+        },
+        "member": {
+          "label": "@l10n:page.column.member"
+        },
+        "due": {
+          "label": "@l10n:page.column.due"
+        },
+        "dueKind": {
+          "label": "@l10n:page.column.dueKind"
+        },
+        "mine": {
+          "label": "@l10n:page.column.mine"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        },
+        "version": {
+          "label": "@l10n:page.column.version"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "comments",
+      "title": "@l10n:page.jira.action.comments",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.message"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "members",
+      "title": "@l10n:page.jira.action.members",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "title"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "title": {
+          "label": "@l10n:page.column.name"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "types",
+      "title": "@l10n:page.jira.action.types",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "title"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "title": {
+          "label": "@l10n:page.column.name"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "fields",
+      "title": "@l10n:page.jira.action.fields",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "title",
+        "kind",
+        "required",
+        "choices"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "title": {
+          "label": "@l10n:page.column.name"
+        },
+        "kind": {
+          "label": "@l10n:page.column.kind"
+        },
+        "required": {
+          "label": "@l10n:page.column.required"
+        },
+        "choices": {
+          "label": "@l10n:page.column.choices"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "transitions",
+      "title": "@l10n:page.jira.action.transitions",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "title",
+        "from",
+        "to"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "title": {
+          "label": "@l10n:page.column.name"
+        },
+        "from": {
+          "label": "@l10n:page.column.from"
+        },
+        "to": {
+          "label": "@l10n:page.column.to"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "form",
+      "title": "@l10n:page.jira.action.form",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "title",
+        "kind",
+        "required",
+        "choices"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "title": {
+          "label": "@l10n:page.column.name"
+        },
+        "kind": {
+          "label": "@l10n:page.column.kind"
+        },
+        "required": {
+          "label": "@l10n:page.column.required"
+        },
+        "choices": {
+          "label": "@l10n:page.column.choices"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.recover"
+    }
+  ]
+}
