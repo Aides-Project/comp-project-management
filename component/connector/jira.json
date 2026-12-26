@@ -1,0 +1,3100 @@
+{
+  "connections": [
+    {
+      "id": "jira",
+      "origin": "https://api.atlassian.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "project",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "issues",
+      "name": "Browse Jira issues",
+      "aliases": [
+        "查看 Jira 问题"
+      ],
+      "description": "Choose one site and project. Upcoming covers unfinished issues due by the next seven days, including overdue work.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "all",
+              "mine",
+              "upcoming"
+            ]
+          },
+          "member": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          },
+          "through": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "typeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 128
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "day",
+                    "option",
+                    "options",
+                    "unsupported"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "jira",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "jira"
+        }
+      }
+    },
+    {
+      "id": "detail",
+      "name": "Inspect a Jira issue",
+      "aliases": [
+        "查看 Jira 问题详情"
+      ],
+      "description": "Check the project, issue key and current version.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "typeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 128
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "day",
+                    "option",
+                    "options",
+                    "unsupported"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "jira",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "jira"
+        }
+      }
+    },
+    {
+      "id": "comments",
+      "name": "Review Jira comments",
+      "aliases": [
+        "查看 Jira 评论"
+      ],
+      "description": "Review recent visible comments on this issue.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "typeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 128
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "day",
+                    "option",
+                    "options",
+                    "unsupported"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "jira",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "jira"
+        }
+      }
+    },
+    {
+      "id": "members",
+      "name": "Find Jira assignees",
+      "aliases": [
+        "查找可指派的 Jira 成员"
+      ],
+      "description": "Look up active users assignable to this issue.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "typeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 128
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "day",
+                    "option",
+                    "options",
+                    "unsupported"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "jira",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "jira"
+        }
+      }
+    },
+    {
+      "id": "types",
+      "name": "List Jira issue types",
+      "aliases": [
+        "查看 Jira 问题类型"
+      ],
+      "description": "List available issue types for this project.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "typeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 128
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "day",
+                    "option",
+                    "options",
+                    "unsupported"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "jira",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "jira"
+        }
+      }
+    },
+    {
+      "id": "fields",
+      "name": "Inspect Jira creation fields",
+      "aliases": [
+        "查看 Jira 新建字段"
+      ],
+      "description": "Review required fields and allowed choices for this type.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          }
+        },
+        "required": [
+          "resource",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "typeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 128
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "day",
+                    "option",
+                    "options",
+                    "unsupported"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "jira",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "jira"
+        }
+      }
+    },
+    {
+      "id": "transitions",
+      "name": "List Jira transitions",
+      "aliases": [
+        "查看 Jira 状态转换"
+      ],
+      "description": "Review the workflow transitions available on this issue.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "typeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 128
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "day",
+                    "option",
+                    "options",
+                    "unsupported"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "jira",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "jira"
+        }
+      }
+    },
+    {
+      "id": "form",
+      "name": "Inspect Jira transition fields",
+      "aliases": [
+        "查看 Jira 转换字段"
+      ],
+      "description": "Review required fields, allowed choices and the current transition version.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          },
+          "transition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "transition"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "typeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 128
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "day",
+                    "option",
+                    "options",
+                    "unsupported"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "jira",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "jira"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create a Jira issue",
+      "aliases": [
+        "新建 Jira 问题"
+      ],
+      "description": "Confirm the site, project and issue type. Enter one fieldID=value per line. Use IDs for choices and commas for multiple choices. Complete unsupported required fields in Jira. Visible to issue readers and may notify collaborators. Concurrent edits remain possible. Check Jira before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          },
+          "typeName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "values": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "resource",
+          "type",
+          "typeName",
+          "title",
+          "formVersion"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "typeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 128
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "day",
+                    "option",
+                    "options",
+                    "unsupported"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "jira",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "jira"
+        }
+      }
+    },
+    {
+      "id": "comment",
+      "name": "Post a Jira comment",
+      "aliases": [
+        "发布 Jira 评论"
+      ],
+      "description": "Post a plain text comment without a role restriction. Visible to issue readers and may notify collaborators. Concurrent edits remain possible. Check Jira before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "typeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 128
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "day",
+                    "option",
+                    "options",
+                    "unsupported"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "jira",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "jira"
+        }
+      }
+    },
+    {
+      "id": "assign",
+      "name": "Reassign a Jira issue",
+      "aliases": [
+        "改派 Jira 问题"
+      ],
+      "description": "Confirm the selected active assignee. Visible to issue readers and may notify collaborators. Concurrent edits remain possible. Check Jira before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "member": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "memberName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "member",
+          "memberName"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "typeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 128
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "day",
+                    "option",
+                    "options",
+                    "unsupported"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "jira",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "jira"
+        }
+      }
+    },
+    {
+      "id": "due",
+      "name": "Change a Jira due date",
+      "aliases": [
+        "修改 Jira 截止日期"
+      ],
+      "description": "Use YYYY-MM-DD or clear. Visible to issue readers and may notify collaborators. Concurrent edits remain possible. Check Jira before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "due": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "due"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "typeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 128
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "day",
+                    "option",
+                    "options",
+                    "unsupported"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "jira",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "jira"
+        }
+      }
+    },
+    {
+      "id": "transition",
+      "name": "Apply a Jira transition",
+      "aliases": [
+        "执行 Jira 状态转换"
+      ],
+      "description": "Confirm the transition ID and destination. Enter one fieldID=value per line. Use IDs for choices and commas for multiple choices. Complete unsupported required fields in Jira. Visible to issue readers and may notify collaborators. Concurrent edits remain possible. Check Jira before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "transition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 19
+          },
+          "transitionName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "values": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "transition",
+          "transitionName",
+          "from",
+          "to",
+          "formVersion"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 61,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 96
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "typeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 128
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 10
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "day",
+                    "option",
+                    "options",
+                    "unsupported"
+                  ]
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "choices": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 19
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "site": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "formVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "jira",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "jira"
+        }
+      }
+    }
+  ]
+}
