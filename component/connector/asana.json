@@ -1,0 +1,2661 @@
+{
+  "connections": [
+    {
+      "id": "asana",
+      "origin": "https://app.asana.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "project",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "tasks",
+      "name": "Browse Asana tasks",
+      "aliases": [
+        "查看 Asana 任务"
+      ],
+      "description": "Add up to two authorized project IDs from the same workspace in also, separated by a comma. Task IDs are counted once. Use the row's projectResource for details. Upcoming includes overdue and the next seven days. Use an IANA zone or UTC.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "all",
+              "mine",
+              "upcoming"
+            ]
+          },
+          "through": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "member": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 24
+          },
+          "section": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 24
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 64
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "also": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 49
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "rateLimited",
+              "empty"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "time",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "subtasks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "projectName": {
+                  "type": "string"
+                },
+                "projectResource": {
+                  "type": "string",
+                  "maxLength": 55,
+                  "format": "resource"
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progressPartial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "asana",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "asana"
+        }
+      }
+    },
+    {
+      "id": "sections",
+      "name": "List Asana sections",
+      "aliases": [
+        "查看 Asana 分区"
+      ],
+      "description": "Read the selected project's sections.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "rateLimited",
+              "empty"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "time",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "subtasks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progressPartial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "asana",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "asana"
+        }
+      }
+    },
+    {
+      "id": "detail",
+      "name": "Inspect an Asana task",
+      "aliases": [
+        "查看 Asana 任务详情"
+      ],
+      "description": "Verify membership in the selected project before displaying the task.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "rateLimited",
+              "empty"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "time",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "subtasks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progressPartial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "asana",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "asana"
+        }
+      }
+    },
+    {
+      "id": "subtasks",
+      "name": "List Asana subtasks",
+      "aliases": [
+        "查看 Asana 子任务"
+      ],
+      "description": "Read immediate children of this project's task.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "rateLimited",
+              "empty"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "time",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "subtasks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progressPartial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "asana",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "asana"
+        }
+      }
+    },
+    {
+      "id": "comments",
+      "name": "Read Asana comments",
+      "aliases": [
+        "查看 Asana 评论"
+      ],
+      "description": "Read comments on this task for native display only.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "rateLimited",
+              "empty"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "time",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "subtasks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progressPartial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "asana",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "asana"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create an Asana task",
+      "aliases": [
+        "新建 Asana 任务"
+      ],
+      "description": "Create one task in the selected project. Collaborators may be notified. A concurrent edit can still occur. Check Asana before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "resource",
+          "projectVersion",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "rateLimited",
+              "empty"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "time",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "subtasks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progressPartial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "asana",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "asana"
+        }
+      }
+    },
+    {
+      "id": "comment",
+      "name": "Post an Asana comment",
+      "aliases": [
+        "发表 Asana 评论"
+      ],
+      "description": "Post new text visible to all viewers of the task. Collaborators may be notified. A concurrent edit can still occur. Check Asana before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "rateLimited",
+              "empty"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "time",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "subtasks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progressPartial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "asana",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "asana"
+        }
+      }
+    },
+    {
+      "id": "move",
+      "name": "Move to an Asana section",
+      "aliases": [
+        "移动到 Asana 分区"
+      ],
+      "description": "Move within this project only. Leave other projects unchanged. Collaborators may be notified. A concurrent edit can still occur. Check Asana before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "sectionName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "section",
+          "sectionName"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "rateLimited",
+              "empty"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "time",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "subtasks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progressPartial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "asana",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "asana"
+        }
+      }
+    },
+    {
+      "id": "assign",
+      "name": "Reassign an Asana task",
+      "aliases": [
+        "改派 Asana 任务"
+      ],
+      "description": "Change the assignee across all projects. Enter none for both fields to unassign. Collaborators may be notified. A concurrent edit can still occur. Check Asana before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "member": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "memberName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "member",
+          "memberName"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "rateLimited",
+              "empty"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "time",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "subtasks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progressPartial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "asana",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "asana"
+        }
+      }
+    },
+    {
+      "id": "due",
+      "name": "Change an Asana deadline",
+      "aliases": [
+        "更改 Asana 截止日期"
+      ],
+      "description": "Change the deadline across all projects using YYYY-MM-DD, a timestamp with offset, or clear. Collaborators may be notified. A concurrent edit can still occur. Check Asana before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "due": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 35
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "due"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "rateLimited",
+              "empty"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "time",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "subtasks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progressPartial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "asana",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "asana"
+        }
+      }
+    },
+    {
+      "id": "complete",
+      "name": "Complete an Asana task",
+      "aliases": [
+        "完成 Asana 任务"
+      ],
+      "description": "Complete this task in every project it belongs to. Collaborators may be notified. A concurrent edit can still occur. Check Asana before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "rateLimited",
+              "empty"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "time",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "subtasks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progressPartial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "asana",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "asana"
+        }
+      }
+    },
+    {
+      "id": "reopen",
+      "name": "Reopen an Asana task",
+      "aliases": [
+        "重新打开 Asana 任务"
+      ],
+      "description": "Reopen this task in every project it belongs to. Collaborators may be notified. A concurrent edit can still occur. Check Asana before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "rateLimited",
+              "empty"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 55,
+            "format": "resource"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 8192
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "day",
+                    "time",
+                    "none",
+                    "hidden"
+                  ]
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "subtasks": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "shared": {
+                  "type": "boolean"
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "project": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progressPartial": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "asana",
+      "resources": [
+        "project"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "asana"
+        }
+      }
+    }
+  ]
+}

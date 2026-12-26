@@ -1,12 +1,105 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "project-management",
+  "name": "Project Management",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.3",
+  "description": "Review deadlines and card moves on private Trello boards with your authorized Power-Up key and member token.",
   "license": "MIT",
+  "keywords": [
+    "Trello",
+    "Kanban",
+    "cards",
+    "deadlines",
+    "卡片",
+    "看板",
+    "项目管理",
+    "期限"
+  ],
+  "connectors": [
+    {
+      "id": "asana",
+      "name": "Asana (unavailable)",
+      "entry": "connector/asana.json"
+    },
+    {
+      "id": "trello",
+      "name": "Trello",
+      "entry": "connector/trello.json"
+    },
+    {
+      "id": "jira",
+      "name": "Jira Cloud (unavailable)",
+      "entry": "connector/jira.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "asana",
+      "name": "Asana tasks (unavailable)",
+      "entry": "views/asana.json",
+      "requires": [
+        "connector:asana"
+      ]
+    },
+    {
+      "id": "trello",
+      "name": "Trello cards",
+      "entry": "views/trello.json",
+      "requires": [
+        "connector:trello"
+      ]
+    },
+    {
+      "id": "jira",
+      "name": "Jira issues (unavailable)",
+      "entry": "views/jira.json",
+      "requires": [
+        "connector:jira"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "asana",
+      "name": "Asana deadlines (unavailable)",
+      "entry": "widgets/asana.json",
+      "requires": [
+        "connector:asana"
+      ]
+    },
+    {
+      "id": "trello",
+      "name": "Trello deadlines",
+      "entry": "widgets/trello.json",
+      "requires": [
+        "connector:trello"
+      ]
+    },
+    {
+      "id": "jira",
+      "name": "Jira deadlines (unavailable)",
+      "entry": "widgets/jira.json",
+      "requires": [
+        "connector:jira"
+      ]
+    }
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "project-management",
+      "name": "Review deadlines and card moves",
+      "entry": "skills/project-management/SKILL.md",
+      "aliases": [
+        "Trello deadlines",
+        "Trello card moves",
+        "Trello 卡片期限",
+        "移动 Trello 卡片"
+      ],
+      "examples": [
+        "Show my cards due by Friday on a private Trello board and move only the card I select.",
+        "查看 Trello 私人看板上我周五前到期的卡片，只移动我选中的那张。"
+      ]
+    }
   ]
 }

@@ -1,0 +1,3572 @@
+{
+  "connections": [
+    {
+      "id": "trello",
+      "origin": "https://api.trello.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "board",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "cards",
+      "name": "Browse Trello cards",
+      "aliases": [
+        "查看 Trello 卡片"
+      ],
+      "description": "Choose a board, list, member and date. Upcoming includes overdue and the next seven days. Use an IANA time zone or UTC.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "all",
+              "mine",
+              "upcoming"
+            ]
+          },
+          "through": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "section": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 24
+          },
+          "member": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 24
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 64
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    },
+    {
+      "id": "sections",
+      "name": "Choose a Trello list",
+      "aliases": [
+        "选择 Trello 列表"
+      ],
+      "description": "Open lists on this board. Use projectVersion when creating a card.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    },
+    {
+      "id": "members",
+      "name": "Find Trello members",
+      "aliases": [
+        "查看 Trello 成员"
+      ],
+      "description": "Choose active members of this board by ID.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    },
+    {
+      "id": "detail",
+      "name": "Inspect a Trello card",
+      "aliases": [
+        "查看 Trello 卡片详情"
+      ],
+      "description": "Show the list, due date, members, labels and checklist items.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    },
+    {
+      "id": "comments",
+      "name": "Read Trello comments",
+      "aliases": [
+        "查看 Trello 评论"
+      ],
+      "description": "Review the latest comments on this card.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24
+          }
+        },
+        "required": [
+          "resource",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    },
+    {
+      "id": "placement",
+      "name": "Preview a Trello move",
+      "aliases": [
+        "预览 Trello 卡片移动"
+      ],
+      "description": "Pick a target list and preceding card ID or top. Review both neighbors and the source card before confirming.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24
+          },
+          "section": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24
+          },
+          "after": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "section",
+          "after"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create a Trello card",
+      "aliases": [
+        "新建 Trello 卡片"
+      ],
+      "description": "Add one card to the chosen list. Visible to board readers. May notify members. Concurrent edits are possible. Check Trello before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "section": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24
+          },
+          "sectionName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "resource",
+          "projectVersion",
+          "section",
+          "sectionName",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    },
+    {
+      "id": "comment",
+      "name": "Comment on a Trello card",
+      "aliases": [
+        "发表 Trello 评论"
+      ],
+      "description": "Post your new comment. Visible to board readers. May notify members. Concurrent edits are possible. Check Trello before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    },
+    {
+      "id": "move",
+      "name": "Move a Trello card",
+      "aliases": [
+        "移动 Trello 卡片"
+      ],
+      "description": "Move only the selected card between the previewed neighbors. Visible to board readers. May notify members. Concurrent edits are possible. Check Trello before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "section": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24
+          },
+          "sectionName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "after": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "before": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "afterName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "beforeName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "positionVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "section",
+          "sectionName",
+          "after",
+          "before",
+          "afterName",
+          "beforeName",
+          "positionVersion"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    },
+    {
+      "id": "assign",
+      "name": "Assign Trello members",
+      "aliases": [
+        "指派 Trello 成员"
+      ],
+      "description": "Replace all members with comma-separated IDs and matching names. Use none in both fields to remove all. Visible to board readers. May notify members. Concurrent edits are possible. Check Trello before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "member": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 499
+          },
+          "memberName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10260
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "member",
+          "memberName"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    },
+    {
+      "id": "due",
+      "name": "Change Trello due date",
+      "aliases": [
+        "修改 Trello 期限"
+      ],
+      "description": "Enter a timestamp with seconds and time zone or clear. Visible to board readers. May notify members. Concurrent edits are possible. Check Trello before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "due": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous",
+          "due"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    },
+    {
+      "id": "complete",
+      "name": "Complete Trello due date",
+      "aliases": [
+        "标记 Trello 期限完成"
+      ],
+      "description": "Mark the due date complete without moving or archiving the card. Visible to board readers. May notify members. Concurrent edits are possible. Check Trello before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    },
+    {
+      "id": "reopen",
+      "name": "Reopen Trello due date",
+      "aliases": [
+        "重开 Trello 期限"
+      ],
+      "description": "Mark the due date incomplete. Visible to board readers. May notify members. Concurrent edits are possible. Check Trello before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    },
+    {
+      "id": "archive",
+      "name": "Archive a Trello card",
+      "aliases": [
+        "归档 Trello 卡片"
+      ],
+      "description": "Archive the selected card without deleting it. Visible to board readers. May notify members. Concurrent edits are possible. Check Trello before retrying.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 24,
+            "maxLength": 24
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "previous"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 56,
+            "maxLength": 56,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48
+          },
+          "projectVersion": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "visibility": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 500,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 16384
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "previous": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "completed",
+                    "archived"
+                  ]
+                },
+                "member": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 2499
+                },
+                "memberName": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "due": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 48
+                },
+                "dueKind": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "time",
+                    "hidden"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 48
+                },
+                "mine": {
+                  "type": "boolean"
+                },
+                "completed": {
+                  "type": "boolean"
+                },
+                "labels": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 52000
+                },
+                "checklist": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "comment": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "section": {
+                  "type": "string",
+                  "minLength": 24,
+                  "maxLength": 24
+                },
+                "sectionName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 24
+                },
+                "afterName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "beforeName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "positionVersion": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "trello",
+      "resources": [
+        "board"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "trello"
+        }
+      }
+    }
+  ]
+}

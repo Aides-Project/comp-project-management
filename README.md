@@ -1,82 +1,79 @@
-# Writing
+# Project Management
+
+[简体中文](README.zh-Hans.md)
 
 ## Overview
 
-Writing is a sample Aides component for people who want clearer prose.
-Its **Edit prose** Skill works on a paragraph you supply in Chat. Review the
-result before using it. The Skill cannot edit a file in place.
+Review Trello deadlines, inspect cards and check their neighbors before approving a move. Trello requires an authorized Power-Up key and member token. No data is copied to Tasks or another service.
+
+Live account access still needs verification. Official distribution requires catalog approval. Asana and Jira sign-in stay unavailable until the host has the corresponding reviewed OAuth configuration.
 
 ## Features
 
-- Rephrase a paragraph while preserving the language, meaning and tone.
-- Keep quotes, names and numbers intact.
-- Describe the main edits, or follow your requested output format.
-- Ask for the paragraph if you left it out.
+- Choose a source and project or board. Check everything, work assigned to you or upcoming deadlines. Narrow results by member and cutoff date. Upcoming includes overdue work and the next seven days. Each read-only widget covers one source.
+- **Trello** shows lists, labels, members and checklist items. After editing a new card, refresh the destination lists before submitting. To move an existing card, drag it or use the keyboard and preview both neighbors. A move, completing its due date and archiving are separate changes. Assigning members replaces the entire current set.
+
+### Asana and Jira Cloud are unavailable pending approval
+
+- **Asana** shows progress, sections, immediate subtasks and comments. Select up to three authorized projects in one workspace to count a shared task once. Select a single project to create a task or filter by section. After typing a new task title, reload that project’s tasks before submitting. Moving a task changes its section in that project only. Completing, reopening, reassigning and changing the deadline affect every project that shares the task.
+- **Jira Cloud** presents issue types, current workflow transitions, required fields and choices for the selected site and project. Use Jira for unsupported required fields, subtasks and restricted comments. Comments posted here have no additional role restriction.
 
 ## Getting started
 
-1. Use a disposable Aides debug workspace with the Writing example installed.
-2. Add Writing to an Area and enable **Edit prose**.
-3. Select the Skill in a Chat in that Area, paste a paragraph and ask for an edit.
+1. Enable Project Management in the intended Area. Choose Trello and start with read access to one private board. Leave writes off until needed.
+2. Follow the [connection guide](ACCESS.md). Bind one board per line using `trello.WORKSPACE_ID.BOARD_ID`. Enter the board’s idOrganization and id, each 24 lowercase hexadecimal characters. Choose the same board on the Trello page.
+3. Choose **Assigned to me**, **Due soon** or **Project board**. Under **Filters and page**, choose a time zone such as `Asia/Shanghai` and load the list. UTC is the default. Check the source, freshness and coverage before opening an item. Review dates without times as calendar dates. An unavailable date is different from a date that has not been set.
+4. To make a change, select the correct account, resource and item by ID. For a new item, specify its destination. Review the original and proposed values, visibility and possible notifications. Approve only in the owning Area. Confirm the returned ID and check the original item.
+
+### Deadline widgets
+
+Add **Trello deadlines** using the same connection as the board page. Enter one authorized board and the cutoff time zone. Trello shows UTC times. The Asana and Jira widgets require separate approvals and are unavailable.
+
+Check **Last checked · device time** before acting. This uses the device clock’s time zone. The cutoff still uses the zone you chose. A dash indicates a missing value. Expand a row for the ID and last change. To open the full list, select the heading, check the resource and time zone, then load the list. The heading needs exactly one matching page enabled on the same connection.
 
 ## Examples
 
-Try “Tighten this sentence. In the month of May we sent 23 surveys.”
+Ask **Review deadlines and card moves** “Show my cards due by Friday on a private Trello board and move only the card I select.” It guides you through the native controls without receiving your project data. Keep results and credentials out of Chat. In each enabled source, select **Assigned to me**. **Due through** includes the whole day. Enter Friday to include it or Thursday for work due strictly before Friday. Check the time zone and inspect additional pages. Compare IDs and open the intended card in Trello. Choose its target list and preceding card or the top position. Confirm both neighbors before approving. Verify the resulting card order. No other source needs write permission.
 
-One possible result is “In May we sent 23 surveys.” Check that the edit keeps
-the month and count. Ask for just the revised sentence to omit the explanation.
+Only after the corresponding service is approved, check these additional details. For a shared Asana task, check the project on the selected row before moving sections. For a Jira issue, check the site even when the issue key looks familiar. Fetch available transitions again if another person changes the issue.
 
 ## Requirements
 
-Use Aides 0.5.0 or later with a configured Chat model. This template is a
-development example. It has no official catalog listing or separate account.
+Use Aides 0.8.3 or later with service v1, ecosystemServices v2 and serviceGroups v1 on both host and client. A compatible build, active connection, network access and the provider's permissions are all required. Your organization's plan, fees, admin policy and distribution limits still apply. This component does not purchase or provision accounts.
+
+Asana requires reviewed OAuth, Trello requires an authorized Power-Up key and member token, and Jira Cloud requires its own reviewed OAuth 3LO registration. Signing in to Confluence grants no Jira access. Contact the workspace administrator if review is missing. See [account setup and review](ACCESS.md).
 
 ## Permissions
 
-The Skill needs no file, script or network grants. The selected Chat model
-receives the text you send. Use synthetic text when testing.
+Only the selected provider receives the identifiers, query parameters and changes needed for the operation. Data is for native display. The Skill has no service calls. The component grants no model access, content storage, search indexing, vectorization, background automation or cross-service forwarding. Credentials belong in the host account controls only.
+
+A partial list cannot establish that an item was deleted. On rate limits, wait for the indicated interval. If offline or denied, restore the same connection and refresh that source. Other sources can continue. A concurrent edit can occur even after approval. If the preview is stale, reload and review again. If a write times out, check the source item, comments, archived cards or target project before approving anything else. Never retry an uncertain change automatically.
+
+To withdraw access, disable the source in the Area, remove the binding, revoke the provider grant and disconnect the workspace account. Check any other Areas using that account first. Removing the component leaves provider records intact. Reconnect only after checking the identity, grants and previously disabled operations.
 
 ## Development
 
-Create a repository with **Use this template**. Clone it and follow the
-[creator checklist](CONTRIBUTING.md#creator-checklist) before submitting it
-for review. Choose one stable ID. An official project with ID
-`minute-notes` uses `comp-minute-notes` as the repository name. Set
-**About → Description** to one English sentence describing the action and its
-object. Read it back from GitHub and keep any accurate human-written description.
-
-Use Node.js 24.12 or later. Check out the exact revision shared by Checks, Release and
-Component release showcase. Run these commands from the repository root.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Check all four workflow references against the same approved public revision before publication. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
-node "$AIDES_COMPONENT_CLI" inspect
-node "$AIDES_COMPONENT_CLI" locales
-node "$AIDES_COMPONENT_CLI" validate
-node "$AIDES_COMPONENT_CLI" test
-node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
-node "$AIDES_COMPONENT_CLI" package
+node "$AIDES_COMPONENT_CLI" inspect component
+node "$AIDES_COMPONENT_CLI" validate component
+node "$AIDES_COMPONENT_CLI" locales component
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node --test 'test/*.test.mjs'
+node "$AIDES_COMPONENT_CLI" publication check
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
+node "$AIDES_COMPONENT_CLI" inspect dist/*.zip
 ~~~
 
-The starter produces `dist/writing-1.0.0.zip`. Verify the
-[synthetic example](test/fixtures/edit.json) and test installation in an
-isolated workspace. Only files under `component/` enter the ZIP.
-See the [public specification](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/v1)
-and the [optional examples](DEVELOPMENT.md) for Views, Widgets, host
-operations, OAuth and Apple services. The [reading list example](DEVELOPMENT.md#try-native-chat-cards)
-uses a separate package to demonstrate a read-only count and a change that
-requires review. It needs chat-aware tools and a compatible debug host.
+Check both languages, denied and partial results, cancellation, interrupted delivery and fresh approval after conflicts. Test the final archive in an isolated workspace, including single-source activation and removal. Only component/ belongs in the ZIP.
 
 ## Contributing
 
-Follow the [contribution and release guide](CONTRIBUTING.md) and
-[development checklist](AGENTS.md). Keep this README and the
-[changelog](CHANGELOG.md) in the repository root. New copies start with
-an empty Unreleased section. Never publish the Writing example.
+See the [contribution guide](CONTRIBUTING.md) and [release notes](CHANGELOG.md). Use synthetic records and separate tests for each provider and caller.
 
 ## License
 
-[MIT](LICENSE). Retain the copyright and permission notice in copies.
+[MIT](LICENSE). Each provider's terms apply to its service and data.
