@@ -3,8 +3,8 @@
   "title": "@l10n:widget.asana.name",
   "accessibility": "@l10n:widget.asana.name",
   "target": "asana",
-  "emptyState": "@l10n:tile.empty",
-  "errorState": "@l10n:tile.error",
+  "emptyState": "@l10n:tile.pending.empty",
+  "errorState": "@l10n:tile.pending.error",
   "configuration": {
     "type": "object",
     "properties": {

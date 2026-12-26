@@ -80,3 +80,13 @@ test('the same Trello preview supplies both neighbors and the selected version f
     assert.ok(!Object.hasOwn(move.input.properties, key), key)
   }
 })
+
+test('only private Trello boards are offered in both walkthroughs', () => {
+  const description = skill.match(/^description: (.+)$/m)[1]
+  assert.match(description, /private Trello boards/)
+  assert.doesNotMatch(description, /Asana|Jira/)
+  assert.match(en, /Asana and Jira are unavailable pending separate OAuth approvals/)
+  assert.match(en, /Stop if the board is no longer private/)
+  assert.match(zh, /Asana 和 Jira 各自的 OAuth 审核尚未完成，暂不可用/)
+  assert.match(zh, /看板不再为私人可见时请停止操作/)
+})

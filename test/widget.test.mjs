@@ -109,8 +109,9 @@ for (const [id, operation] of Object.entries(lists)) {
     // status. Missing values must never use a row or configured time as a default.
     const statuses = ['empty', 'offline', 'ok', 'partial', 'rateLimited']
     assert.deepEqual(op.output.properties.status.enum.toSorted(), statuses)
-    assert.equal(widget.emptyState, '@l10n:tile.empty')
-    assert.equal(widget.errorState, '@l10n:tile.error')
+    const prefix = id === 'trello' ? '@l10n:tile.' : '@l10n:tile.pending.'
+    assert.equal(widget.emptyState, prefix + 'empty')
+    assert.equal(widget.errorState, prefix + 'error')
     assert.equal(nodes.find(n => n.text === '@l10n:tile.more').type, 'text')
     for (const node of nodes) {
       if (node.arguments) assert.deepEqual(node.arguments, { zone: '$state.zone' })
