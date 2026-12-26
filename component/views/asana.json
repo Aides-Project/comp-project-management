@@ -11,12 +11,26 @@
     "page": "1",
     "filters": false,
     "selected": false,
+    "composing": false,
     "through": "",
     "member": "",
     "section": "",
     "also": "",
     "projectResource": "",
-    "id": ""
+    "id": "",
+    "title": "",
+    "version": "",
+    "previous": "",
+    "message": "",
+    "targetSection": "",
+    "targetSectionName": "",
+    "targetMember": "",
+    "targetMemberName": "",
+    "due": "",
+    "editComment": false,
+    "editDue": false,
+    "editAssign": false,
+    "editMove": false
   },
   "actions": [
     {
@@ -67,6 +81,88 @@
       "input": {
         "resource": "$state.projectResource",
         "id": "$state.id"
+      }
+    },
+    {
+      "id": "create",
+      "operation": "create",
+      "name": "@l10n:page.asana.action.create",
+      "input": {
+        "resource": "$state.resource",
+        "projectVersion": "$result.projectVersion",
+        "title": "$state.title"
+      }
+    },
+    {
+      "id": "comment",
+      "operation": "comment",
+      "name": "@l10n:page.asana.action.comment",
+      "input": {
+        "resource": "$state.projectResource",
+        "id": "$state.id",
+        "version": "$state.version",
+        "previous": "$state.previous",
+        "message": "$state.message"
+      }
+    },
+    {
+      "id": "move",
+      "operation": "move",
+      "name": "@l10n:page.asana.action.move",
+      "input": {
+        "resource": "$state.projectResource",
+        "id": "$state.id",
+        "version": "$state.version",
+        "previous": "$state.previous",
+        "section": "$state.targetSection",
+        "sectionName": "$state.targetSectionName"
+      }
+    },
+    {
+      "id": "assign",
+      "operation": "assign",
+      "name": "@l10n:page.asana.action.assign",
+      "input": {
+        "resource": "$state.projectResource",
+        "id": "$state.id",
+        "version": "$state.version",
+        "previous": "$state.previous",
+        "member": "$state.targetMember",
+        "memberName": "$state.targetMemberName"
+      }
+    },
+    {
+      "id": "due",
+      "operation": "due",
+      "name": "@l10n:page.asana.action.due",
+      "input": {
+        "resource": "$state.projectResource",
+        "id": "$state.id",
+        "version": "$state.version",
+        "previous": "$state.previous",
+        "due": "$state.due"
+      }
+    },
+    {
+      "id": "complete",
+      "operation": "complete",
+      "name": "@l10n:page.asana.action.complete",
+      "input": {
+        "resource": "$state.projectResource",
+        "id": "$state.id",
+        "version": "$state.version",
+        "previous": "$state.previous"
+      }
+    },
+    {
+      "id": "reopen",
+      "operation": "reopen",
+      "name": "@l10n:page.asana.action.reopen",
+      "input": {
+        "resource": "$state.projectResource",
+        "id": "$state.id",
+        "version": "$state.version",
+        "previous": "$state.previous"
       }
     }
   ],
@@ -180,6 +276,46 @@
       "text": "@l10n:page.dates"
     },
     {
+      "type": "text",
+      "text": "@l10n:page.risk"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.asana.impact"
+    },
+    {
+      "type": "toggle",
+      "id": "composing",
+      "title": "@l10n:page.asana.new"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:page.asana.new",
+      "children": [
+        {
+          "type": "input",
+          "id": "title",
+          "title": "@l10n:page.newTitle",
+          "required": true
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.asana.create"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.asana.action.tasks",
+          "action": "tasks"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.asana.action.create",
+          "action": "create"
+        }
+      ],
+      "visibleWhen": "composing"
+    },
+    {
       "type": "group",
       "title": "@l10n:page.selected",
       "children": [
@@ -206,6 +342,133 @@
           "type": "button",
           "title": "@l10n:page.asana.action.comments",
           "action": "comments"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.asana.action.complete",
+          "action": "complete"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.asana.action.reopen",
+          "action": "reopen"
+        },
+        {
+          "type": "toggle",
+          "id": "editMove",
+          "title": "@l10n:page.asana.section"
+        },
+        {
+          "type": "group",
+          "title": "@l10n:page.asana.section",
+          "children": [
+            {
+              "type": "button",
+              "title": "@l10n:page.asana.action.sections",
+              "action": "sections"
+            },
+            {
+              "type": "input",
+              "id": "targetSection",
+              "title": "@l10n:page.asana.targetSection",
+              "required": true
+            },
+            {
+              "type": "input",
+              "id": "targetSectionName",
+              "title": "@l10n:page.asana.targetSectionName",
+              "required": true
+            },
+            {
+              "type": "button",
+              "title": "@l10n:page.asana.action.move",
+              "action": "move"
+            }
+          ],
+          "visibleWhen": "editMove"
+        },
+        {
+          "type": "toggle",
+          "id": "editAssign",
+          "title": "@l10n:page.assignment"
+        },
+        {
+          "type": "group",
+          "title": "@l10n:page.assignment",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:page.asana.replace"
+            },
+            {
+              "type": "input",
+              "id": "targetMember",
+              "title": "@l10n:page.asana.assignee",
+              "required": true
+            },
+            {
+              "type": "input",
+              "id": "targetMemberName",
+              "title": "@l10n:page.asana.assigneeName",
+              "required": true
+            },
+            {
+              "type": "button",
+              "title": "@l10n:page.asana.action.assign",
+              "action": "assign"
+            }
+          ],
+          "visibleWhen": "editAssign"
+        },
+        {
+          "type": "toggle",
+          "id": "editDue",
+          "title": "@l10n:page.deadline"
+        },
+        {
+          "type": "group",
+          "title": "@l10n:page.deadline",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:page.asana.dateFormat"
+            },
+            {
+              "type": "input",
+              "id": "due",
+              "title": "@l10n:page.newDue",
+              "required": true
+            },
+            {
+              "type": "button",
+              "title": "@l10n:page.asana.action.due",
+              "action": "due"
+            }
+          ],
+          "visibleWhen": "editDue"
+        },
+        {
+          "type": "toggle",
+          "id": "editComment",
+          "title": "@l10n:page.comment"
+        },
+        {
+          "type": "group",
+          "title": "@l10n:page.comment",
+          "children": [
+            {
+              "type": "multiline",
+              "id": "message",
+              "title": "@l10n:page.body",
+              "required": true
+            },
+            {
+              "type": "button",
+              "title": "@l10n:page.asana.action.comment",
+              "action": "comment"
+            }
+          ],
+          "visibleWhen": "editComment"
         }
       ],
       "visibleWhen": "selected"
@@ -425,6 +688,374 @@
         },
         "dueKind": {
           "label": "@l10n:page.column.dueKind"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "create",
+      "title": "@l10n:page.readback",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "memberName",
+        "due",
+        "dueKind",
+        "sectionName",
+        "shared",
+        "updated",
+        "link"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "state": {
+          "label": "@l10n:page.column.state"
+        },
+        "memberName": {
+          "label": "@l10n:page.column.memberName"
+        },
+        "due": {
+          "label": "@l10n:page.column.due"
+        },
+        "dueKind": {
+          "label": "@l10n:page.column.dueKind"
+        },
+        "sectionName": {
+          "label": "@l10n:page.column.sectionName"
+        },
+        "shared": {
+          "label": "@l10n:page.column.shared"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "comment",
+      "title": "@l10n:page.readback",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "memberName",
+        "due",
+        "dueKind",
+        "sectionName",
+        "shared",
+        "updated",
+        "link",
+        "comment"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "state": {
+          "label": "@l10n:page.column.state"
+        },
+        "memberName": {
+          "label": "@l10n:page.column.memberName"
+        },
+        "due": {
+          "label": "@l10n:page.column.due"
+        },
+        "dueKind": {
+          "label": "@l10n:page.column.dueKind"
+        },
+        "sectionName": {
+          "label": "@l10n:page.column.sectionName"
+        },
+        "shared": {
+          "label": "@l10n:page.column.shared"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        },
+        "comment": {
+          "label": "@l10n:page.column.comment"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "move",
+      "title": "@l10n:page.readback",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "memberName",
+        "due",
+        "dueKind",
+        "sectionName",
+        "shared",
+        "updated",
+        "link"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "state": {
+          "label": "@l10n:page.column.state"
+        },
+        "memberName": {
+          "label": "@l10n:page.column.memberName"
+        },
+        "due": {
+          "label": "@l10n:page.column.due"
+        },
+        "dueKind": {
+          "label": "@l10n:page.column.dueKind"
+        },
+        "sectionName": {
+          "label": "@l10n:page.column.sectionName"
+        },
+        "shared": {
+          "label": "@l10n:page.column.shared"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "assign",
+      "title": "@l10n:page.readback",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "memberName",
+        "due",
+        "dueKind",
+        "sectionName",
+        "shared",
+        "updated",
+        "link"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "state": {
+          "label": "@l10n:page.column.state"
+        },
+        "memberName": {
+          "label": "@l10n:page.column.memberName"
+        },
+        "due": {
+          "label": "@l10n:page.column.due"
+        },
+        "dueKind": {
+          "label": "@l10n:page.column.dueKind"
+        },
+        "sectionName": {
+          "label": "@l10n:page.column.sectionName"
+        },
+        "shared": {
+          "label": "@l10n:page.column.shared"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "due",
+      "title": "@l10n:page.readback",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "memberName",
+        "due",
+        "dueKind",
+        "sectionName",
+        "shared",
+        "updated",
+        "link"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "state": {
+          "label": "@l10n:page.column.state"
+        },
+        "memberName": {
+          "label": "@l10n:page.column.memberName"
+        },
+        "due": {
+          "label": "@l10n:page.column.due"
+        },
+        "dueKind": {
+          "label": "@l10n:page.column.dueKind"
+        },
+        "sectionName": {
+          "label": "@l10n:page.column.sectionName"
+        },
+        "shared": {
+          "label": "@l10n:page.column.shared"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "complete",
+      "title": "@l10n:page.readback",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "memberName",
+        "due",
+        "dueKind",
+        "sectionName",
+        "shared",
+        "updated",
+        "link"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "state": {
+          "label": "@l10n:page.column.state"
+        },
+        "memberName": {
+          "label": "@l10n:page.column.memberName"
+        },
+        "due": {
+          "label": "@l10n:page.column.due"
+        },
+        "dueKind": {
+          "label": "@l10n:page.column.dueKind"
+        },
+        "sectionName": {
+          "label": "@l10n:page.column.sectionName"
+        },
+        "shared": {
+          "label": "@l10n:page.column.shared"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "reopen",
+      "title": "@l10n:page.readback",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "memberName",
+        "due",
+        "dueKind",
+        "sectionName",
+        "shared",
+        "updated",
+        "link"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "state": {
+          "label": "@l10n:page.column.state"
+        },
+        "memberName": {
+          "label": "@l10n:page.column.memberName"
+        },
+        "due": {
+          "label": "@l10n:page.column.due"
+        },
+        "dueKind": {
+          "label": "@l10n:page.column.dueKind"
+        },
+        "sectionName": {
+          "label": "@l10n:page.column.sectionName"
+        },
+        "shared": {
+          "label": "@l10n:page.column.shared"
         },
         "updated": {
           "label": "@l10n:page.column.updated",

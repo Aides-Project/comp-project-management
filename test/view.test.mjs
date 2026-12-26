@@ -89,3 +89,83 @@ for (const [source, list] of Object.entries(sourceLists)) {
     }
   })
 }
+
+for (const [source, list] of Object.entries(sourceLists)) {
+  const page = read('views/' + source + '.json')
+  const nodes = flatten(page.layout)
+  const selected = flatten(nodes.find(n => n.visibleWhen === 'selected').children)
+  const controls = nodes.filter(n => n.action && n.type !== 'result')
+  const actions = Object.fromEntries(page.actions.map(a => [a.id, a]))
+  const ops = read('connector/' + source + '.json').operations
+
+  test(source + ' leaves specialized gestures and dynamic forms under host control', () => {
+    assert.deepEqual(page.actions.map(a => a.id).sort(), ops.map(o => o.id).sort())
+    for (const op of ops) {
+      const action = actions[op.id]
+      assert.equal(action.operation, op.id)
+      const outputs = nodes.filter(n => n.type === 'result' && n.action === op.id)
+      assert.equal(outputs.length, 1)
+      assert.equal(outputs[0].itemsKey, 'items')
+      assert.deepEqual(Object.keys(outputs[0].columns), outputs[0].fields)
+      for (const key of outputs[0].fields) assert.ok(op.output.properties.items.items.properties[key])
+      const native = nativeOnly[source].includes(op.id)
+      assert.equal(controls.some(n => n.action === op.id), !native)
+      assert.deepEqual(Object.keys(action.input).sort(), Object.keys(op.input.properties).sort())
+      if (native || op.id === list) {
+        for (const [key, ref] of Object.entries(action.input)) {
+          assert.equal(ref, '$state.' + key)
+          assert.equal(typeof page.state[key], 'string')
+        }
+      }
+    }
+    for (const key of ['type', 'typeName', 'formVersion', 'values', 'transition', 'transitionName',
+      'from', 'to', 'after', 'afterName', 'before', 'beforeName', 'positionVersion']) {
+      assert.ok(!nodes.some(n => n.id === key))
+    }
+  })
+
+  test(source + ' sends the selected identity and exact target independently of the filter', () => {
+    for (const op of ops.filter(o => o.execution.action !== 'read')) {
+      const action = actions[op.id]
+      const sample = fixtures.find(f => f.connector === source && f.operation === op.id &&
+        f.caller === 'view' && f.expect === 'accept' && f.output?.status === 'ok')
+      const params = sample.input
+      const fields = {...page.state, ...params}
+      if (op.id !== 'create') {
+        for (const key of ['id', 'version', 'previous']) assert.equal(action.input[key], '$state.' + key)
+        if (!nativeOnly[source].includes(op.id)) {
+          assert.ok(selected.some(n => n.type === 'button' && n.action === op.id))
+        }
+        if (source === 'asana') {
+          fields.projectResource = params.resource
+          fields.resource = 'asana.12001.99999'
+        }
+      }
+      if (op.id === 'assign') {
+        fields.targetMember = fields.member
+        fields.targetMemberName = fields.memberName
+        fields.member = 'unrelatedMember'
+        delete fields.memberName
+      }
+      if ((op.id === 'move' && source === 'asana') || (op.id === 'create' && source === 'trello')) {
+        fields.targetSection = fields.section
+        fields.targetSectionName = fields.sectionName
+        fields.section = 'unrelatedSection'
+        delete fields.sectionName
+      }
+      const result = {}
+      if (op.id === 'create' && source !== 'jira') {
+        assert.equal(action.input.projectVersion, '$result.projectVersion')
+        result.projectVersion = params.projectVersion
+        delete fields.projectVersion
+        assert.throws(() => resolve(action, fields), /projectVersion/)
+      }
+      const expected = {...params}
+      if ('values' in action.input) expected.values ??= ''
+      assert.deepEqual(resolve(action, fields, result), expected)
+      const projection = nodes.find(n => n.type === 'result' && n.action === op.id)
+      for (const key of ['id', 'title', 'link']) assert.ok(projection.fields.includes(key))
+      if (op.id === 'comment') assert.ok(projection.fields.includes('comment'))
+    }
+  })
+}
