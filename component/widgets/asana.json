@@ -78,7 +78,7 @@
       }
     },
     {
-      "type": "row",
+      "type": "stack",
       "children": [
         {
           "type": "text",
@@ -94,7 +94,7 @@
             "asOf": {
               "label": "@l10n:tile.checked",
               "format": "dateTime",
-              "timeZone": "UTC"
+              "timeZone": "local"
             }
           }
         }

@@ -175,7 +175,7 @@
   "tile.window": "已逾期及未来 7 天内到期 · {zone}",
   "tile.project": "项目名称",
   "tile.board": "看板名称",
-  "tile.checked": "上次检查",
+  "tile.checked": "上次检查 · 设备时间",
   "tile.updated": "最近修改",
   "tile.due": "到期",
   "tile.id": "对象编号",

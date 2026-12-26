@@ -26,7 +26,7 @@ This is a local candidate. Live accounts and public distribution have not been v
 
 Add **Asana deadlines**, **Trello deadlines** or **Jira deadlines** with the connection used by its page. Enter one authorized resource and the time zone for the cutoff. Asana keeps original dates and timestamps, Trello shows UTC times and Jira shows calendar dates.
 
-Check **Last checked** before acting. A dash indicates a missing value. Expand a row for the ID and last change. To open the full list, select the heading, check the resource and time zone, then load the list. The heading needs exactly one matching page enabled on the same connection.
+Check **Last checked · device time** before acting. This uses the device clock’s time zone. The cutoff still uses the zone you chose. A dash indicates a missing value. Expand a row for the ID and last change. To open the full list, select the heading, check the resource and time zone, then load the list. The heading needs exactly one matching page enabled on the same connection.
 
 ## Examples
 

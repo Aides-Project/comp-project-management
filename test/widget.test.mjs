@@ -32,7 +32,7 @@ for (const [id, operation] of Object.entries(lists)) {
     }
     for (const key of ['actions', 'refresh', 'chat', 'navigation', 'state']) assert.ok(!(key in widget))
     for (const node of nodes) {
-      assert.ok(['text', 'row', 'list', 'binding'].includes(node.type))
+      assert.ok(['text', 'row', 'list', 'binding', 'stack'].includes(node.type))
       for (const key of ['action', 'target', 'documents', 'reference', 'asset']) assert.ok(!(key in node))
       if (node.source) assert.equal(node.source, operation)
     }
@@ -97,7 +97,11 @@ for (const [id, operation] of Object.entries(lists)) {
       assert.ok(op.output.properties[key])
       assert.match(node.columns[key].label, /^@l10n:tile\./)
     }
-    assert.deepEqual(labels[1].columns.asOf, { label: '@l10n:tile.checked', format: 'dateTime', timeZone: 'UTC' })
+    // At 300 pt in large type, the device-time label and timestamp
+    // each need their own line. The cutoff zone stays independent.
+    const checked = widget.layout.find(node => node.type === 'stack' && node.children.includes(labels[1]))
+    assert.deepEqual(checked.children, [{ type: 'text', text: '@l10n:tile.checked' }, labels[1]])
+    assert.deepEqual(labels[1].columns.asOf, { label: '@l10n:tile.checked', format: 'dateTime', timeZone: 'local' })
     assert.deepEqual(labels[2].columns.retryAfter, {
       label: '@l10n:tile.retry', format: 'decimal', scale: 0, unit: '@l10n:tile.seconds'
     })

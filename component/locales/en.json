@@ -175,7 +175,7 @@
   "tile.window": "Overdue and due in the next 7 days · {zone}",
   "tile.project": "Project",
   "tile.board": "Board",
-  "tile.checked": "Last checked",
+  "tile.checked": "Last checked · device time",
   "tile.updated": "Last changed",
   "tile.due": "Due",
   "tile.id": "Item ID",
