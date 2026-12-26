@@ -14,6 +14,6 @@ Keep the nine user and developer sections in both READMEs. Preserve the translat
 
 ## Before any official listing
 
-The suggested English About text is “Track work and review changes to Asana tasks, Trello cards and Jira issues. Service approvals pending.” When authorized, verify the real public repository identity, owner and protections. Read its description with the reviewed CLI's publication about command. Respect existing wording and seek separate approval before changing metadata.
+The suggested English About text is “Review Trello deadlines and card moves with an authorized Power-Up. Asana and Jira access is pending.” When authorized, verify the real public repository identity, owner and protections. Read its description with the reviewed CLI's publication about command. Respect existing wording and seek separate approval before changing metadata.
 
 Check the public pin, successful protected branch checks and tag rules first. Keep official tag checks read-only. Only the central publisher may register a reviewed candidate, sign the catalog and verify the public archive. Leave the showcase workflow's public non-fork, protected main and approved environment checks intact. Use its preview before any authorized display reconciliation. Never move tags, attach official assets manually or place registry credentials in this repository.
