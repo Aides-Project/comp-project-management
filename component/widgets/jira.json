@@ -1,0 +1,98 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.jira.name",
+  "accessibility": "@l10n:widget.jira.name",
+  "target": "jira",
+  "emptyState": "@l10n:tile.empty",
+  "errorState": "@l10n:tile.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 61,
+        "format": "resource",
+        "title": "@l10n:tile.jira.resource",
+        "description": "@l10n:tile.jira.hint"
+      },
+      "zone": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "default": "UTC",
+        "title": "@l10n:tile.zone",
+        "description": "@l10n:tile.zoneHint"
+      }
+    },
+    "required": [
+      "resource",
+      "zone"
+    ],
+    "additionalProperties": false
+  },
+  "dataSources": [
+    {
+      "id": "issues",
+      "operation": "issues",
+      "name": "@l10n:widget.jira.name",
+      "input": {
+        "resource": "$state.resource",
+        "period": "upcoming",
+        "zone": "$state.zone"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:tile.project"
+        },
+        {
+          "type": "text",
+          "source": "issues",
+          "fields": [
+            "project"
+          ],
+          "columns": {
+            "project": {
+              "label": "@l10n:tile.project"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "binding",
+      "id": "resource",
+      "title": "@l10n:tile.jira.resource"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:tile.window",
+      "arguments": {
+        "zone": "$state.zone"
+      }
+    },
+    {
+      "type": "list",
+      "source": "issues",
+      "fields": [
+        "title",
+        "due"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:tile.jira.title"
+        },
+        "due": {
+          "label": "@l10n:tile.due",
+          "format": "date"
+        }
+      }
+    }
+  ]
+}
