@@ -9,7 +9,7 @@ Keep the nine user and developer sections in both READMEs. Preserve the translat
 ## Verify an isolated candidate
 
 1. Check the reviewed service profiles, effects, resource boundaries and operation schemas against the host implementation. Verify each view and widget needs only its own source. Include a blocked caller, disabled action and stale result.
-2. Run the README checks. Build twice from identical clean component trees and compare archive bytes, checksums and file lists. Confirm service v1, ecosystemServices v2 and serviceGroups v1 on directory and archive. A CLI accepting an older subset of requirements does not establish compatibility.
+2. Run the README checks. Build twice from identical clean component trees and compare archive bytes, checksums and file lists. Confirm service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1 on directory and archive. A CLI accepting an older subset of requirements does not establish compatibility.
 3. Preview normal, empty, error and denied pages in both languages. Install the verified package through a disposable signed test catalog in a compatible debug workspace. Test single-source access, independent withdrawal, approval, interrupted delivery, paired-client refresh and removal. Keep the original version on an upgrade failure.
 
 ## Before any official listing

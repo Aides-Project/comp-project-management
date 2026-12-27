@@ -166,5 +166,44 @@
       "type": "text",
       "text": "@l10n:tile.more"
     }
-  ]
+  ],
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.jira.sample.login.title",
+          "value": "@l10n:widget.jira.sample.login.value",
+          "detail": "@l10n:widget.jira.sample.login.detail"
+        },
+        {
+          "title": "@l10n:widget.jira.sample.focus.title",
+          "value": "@l10n:widget.jira.sample.focus.value",
+          "detail": "@l10n:widget.jira.sample.focus.detail"
+        },
+        {
+          "title": "@l10n:widget.jira.sample.export.title",
+          "value": "@l10n:widget.jira.sample.export.value",
+          "detail": "@l10n:widget.jira.sample.export.detail"
+        },
+        {
+          "title": "@l10n:widget.jira.sample.search.title",
+          "value": "@l10n:widget.jira.sample.search.value",
+          "detail": "@l10n:widget.jira.sample.search.detail"
+        }
+      ]
+    }
+  }
 }

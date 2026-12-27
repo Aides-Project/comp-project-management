@@ -163,5 +163,44 @@
       "type": "text",
       "text": "@l10n:tile.more"
     }
-  ]
+  ],
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.trello.sample.cover.title",
+          "value": "@l10n:widget.trello.sample.cover.value",
+          "detail": "@l10n:widget.trello.sample.cover.detail"
+        },
+        {
+          "title": "@l10n:widget.trello.sample.captions.title",
+          "value": "@l10n:widget.trello.sample.captions.value",
+          "detail": "@l10n:widget.trello.sample.captions.detail"
+        },
+        {
+          "title": "@l10n:widget.trello.sample.proof.title",
+          "value": "@l10n:widget.trello.sample.proof.value",
+          "detail": "@l10n:widget.trello.sample.proof.detail"
+        },
+        {
+          "title": "@l10n:widget.trello.sample.copies.title",
+          "value": "@l10n:widget.trello.sample.copies.value",
+          "detail": "@l10n:widget.trello.sample.copies.detail"
+        }
+      ]
+    }
+  }
 }

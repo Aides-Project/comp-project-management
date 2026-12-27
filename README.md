@@ -27,6 +27,8 @@ Live account access still needs verification. Official distribution requires cat
 
 ### Deadline widgets
 
+In **Edit widgets**, compare deadline lists in small (1×1), medium (2×1, default) and large (2×2) sizes. The gallery shows fictional tasks, cards and issues without contacting any service. Each preview belongs to one source. Adding a widget still requires that source’s own permissions.
+
 Add **Trello deadlines** using the same connection as the board page. Enter one authorized board and the cutoff time zone. Trello shows UTC times. The Asana and Jira widgets require separate approvals and are unavailable.
 
 Check **Last checked · device time** before acting. This uses the device clock’s time zone. The cutoff still uses the zone you chose. A dash indicates a missing value. Expand a row for the ID and last change. To open the full list, select the heading, check the resource and time zone, then load the list. The heading needs exactly one matching page enabled on the same connection.
@@ -39,7 +41,7 @@ Only after the corresponding service is approved, check these additional details
 
 ## Requirements
 
-Use Aides 0.8.6 or later with service v1, ecosystemServices v2 and serviceGroups v1 on both host and client. A compatible build, active connection, network access and the provider's permissions are all required. Your organization's plan, fees, admin policy and distribution limits still apply. This component does not purchase or provision accounts.
+Use Aides 0.8.6 or later with service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1 on both host and client. A compatible build, active connection, network access and the provider's permissions are all required. Your organization's plan, fees, admin policy and distribution limits still apply. This component does not purchase or provision accounts.
 
 Asana requires reviewed OAuth, Trello requires an authorized Power-Up key and member token, and Jira Cloud requires its own reviewed OAuth 3LO registration. Signing in to Confluence grants no Jira access. Contact the workspace administrator if review is missing. See [account setup and review](ACCESS.md).
 
@@ -53,7 +55,7 @@ To withdraw access, disable the source in the Area, remove the binding, revoke t
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in a local tools checkout that supports `connectors/`. The [public workflow pin](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) predates this change. Use the CLI and SDK from that same revision. Check all four workflow references against the same approved public revision before publication. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in a local tools checkout that supports `connectors/` and widgetPresentation v1. Use the SDK from the same checkout. The [public workflow pin](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) predates this change. Check all four workflow references against the same approved public revision before publication. Before installation, check that `inspect` lists service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect component

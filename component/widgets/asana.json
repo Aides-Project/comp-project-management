@@ -157,5 +157,40 @@
       "type": "text",
       "text": "@l10n:tile.more"
     }
-  ]
+  ],
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.asana.sample.venue.title",
+          "value": "@l10n:widget.asana.sample.venue.value"
+        },
+        {
+          "title": "@l10n:widget.asana.sample.speakers.title",
+          "value": "@l10n:widget.asana.sample.speakers.value"
+        },
+        {
+          "title": "@l10n:widget.asana.sample.agenda.title",
+          "value": "@l10n:widget.asana.sample.agenda.value"
+        },
+        {
+          "title": "@l10n:widget.asana.sample.rehearsal.title",
+          "value": "@l10n:widget.asana.sample.rehearsal.value"
+        }
+      ]
+    }
+  }
 }

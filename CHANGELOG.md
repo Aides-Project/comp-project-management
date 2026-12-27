@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Compare three sizes for each deadline widget. Preview fictional tasks, cards and issues offline without connecting an account.
+
+### Upgrade
+
+- The new connector paths and previews require Aides 0.8.6 or later. Existing permissions remain unchanged. Asana and Jira sign-in still require separate approvals.
+
 ## 1.0.0
 
 ### Added

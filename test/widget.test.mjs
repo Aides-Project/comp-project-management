@@ -38,6 +38,33 @@ for (const [id, operation] of Object.entries(lists)) {
     }
   })
 
+  test(id + ' previews only localized sample deadlines at all three sizes', () => {
+    const {widgetPresentation: preview, ...live} = widget
+    assert.equal(widget.size, 'medium')
+    assert.equal(preview.version, 1)
+    assert.deepEqual(preview.variants, {small: {maxRows: 1}, medium: {maxRows: 3}, large: {maxRows: 6}})
+    assert.doesNotMatch(JSON.stringify(live), /\.sample\./)
+    const {rows} = preview.sample
+    assert.ok(rows.length > preview.variants.medium.maxRows && rows.length <= preview.variants.large.maxRows)
+    for (const language of ['en', 'zh-Hans']) {
+      const messages = read('locales/' + language + '.json')
+      const dates = rows.map(row => {
+        assert.deepEqual(Object.keys(row).sort(), id === 'asana' ? ['title', 'value'] : ['detail', 'title', 'value'])
+        for (const [field, ref] of Object.entries(row)) {
+          assert.ok(ref.startsWith('@l10n:widget.' + id + '.sample.') && ref.endsWith('.' + field))
+          const text = messages[ref.slice('@l10n:'.length)]
+          assert.ok(typeof text === 'string' && text.trim())
+          assert.doesNotMatch(text, /[<>{}$]|:\/\//)
+        }
+        return messages[row.value.slice('@l10n:'.length)]
+      })
+      const timed = dates.filter(value => /\d{2}:\d{2} UTC$/.test(value))
+      if (id === 'asana') assert.ok(timed.length > 0 && timed.length < dates.length)
+      if (id === 'trello') assert.equal(timed.length, dates.length)
+      if (id === 'jira') for (const date of dates) assert.doesNotMatch(date, /:|UTC/)
+    }
+  })
+
   test(id + ' requires the selected resource and cutoff zone, ignoring foreign state', () => {
     const config = widget.configuration
     assert.deepEqual(config.required, ['resource', 'zone'])
