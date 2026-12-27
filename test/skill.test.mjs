@@ -64,7 +64,7 @@ for (const [provider, list] of Object.entries(lists)) {
 }
 
 test('the same Trello preview supplies both neighbors and the selected version for the native move', () => {
-  const { operations } = json('connector/trello.json')
+  const { operations } = json('connectors/trello.json')
   const preview = operations.find(op => op.id === 'placement')
   const move = operations.find(op => op.id === 'move')
   assert.equal(preview.execution.action, 'read')

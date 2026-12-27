@@ -22,7 +22,7 @@ function resolve(action, state, result) {
 
 for (const [source, list] of Object.entries(sourceLists)) {
   const view = read('views/' + source + '.json')
-  const ops = read('connector/' + source + '.json').operations
+  const ops = read('connectors/' + source + '.json').operations
   const nodes = flatten(view.layout)
   const actions = Object.fromEntries(view.actions.map(a => [a.id, a]))
   const controls = nodes.filter(n => n.action && n.type !== 'result')
@@ -96,7 +96,7 @@ for (const [source, list] of Object.entries(sourceLists)) {
   const selected = flatten(nodes.find(n => n.visibleWhen === 'selected').children)
   const controls = nodes.filter(n => n.action && n.type !== 'result')
   const actions = Object.fromEntries(page.actions.map(a => [a.id, a]))
-  const ops = read('connector/' + source + '.json').operations
+  const ops = read('connectors/' + source + '.json').operations
 
   test(source + ' leaves specialized gestures and dynamic forms under host control', () => {
     assert.deepEqual(page.actions.map(a => a.id).sort(), ops.map(o => o.id).sort())

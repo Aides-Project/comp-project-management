@@ -3,7 +3,7 @@
   "id": "project-management",
   "name": "Project Management",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Review deadlines and card moves on private Trello boards with your authorized Power-Up key and member token.",
   "license": "MIT",
   "keywords": [
@@ -20,17 +20,17 @@
     {
       "id": "asana",
       "name": "Asana (unavailable)",
-      "entry": "connector/asana.json"
+      "entry": "connectors/asana.json"
     },
     {
       "id": "trello",
       "name": "Trello",
-      "entry": "connector/trello.json"
+      "entry": "connectors/trello.json"
     },
     {
       "id": "jira",
       "name": "Jira Cloud (unavailable)",
-      "entry": "connector/jira.json"
+      "entry": "connectors/jira.json"
     }
   ],
   "views": [

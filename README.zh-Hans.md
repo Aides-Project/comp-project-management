@@ -39,7 +39,7 @@
 
 ## 要求 {#requirements}
 
-工作区主机和客户端均需 Aides 0.8.3 或更新版本，且支持 service v1、ecosystemServices v2 和 serviceGroups v1。还需要有效连接、网络及对应服务权限。套餐、费用、管理员策略和分发限制以所在组织和服务商为准。组件不会代办账户或付费。
+工作区主机和客户端均需 Aides 0.8.6 或更新版本，且支持 service v1、ecosystemServices v2 和 serviceGroups v1。还需要有效连接、网络及对应服务权限。套餐、费用、管理员策略和分发限制以所在组织和服务商为准。组件不会代办账户或付费。
 
 Asana 需要受审 OAuth，Trello 需要已授权的 Power-Up 密钥和成员令牌，Jira Cloud 需要单独审核的 OAuth 3LO。登录 Confluence 不会获得 Jira 权限。缺少审核配置时请联系工作区管理员，详见[账户准备和审核](ACCESS.md#连接与撤销)。
 
@@ -53,7 +53,7 @@ Asana 需要受审 OAuth，Trello 需要已授权的 Power-Up 密钥和成员令
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)验证。发布前核实四处工作流引用均指向同一获批且公开的版本。在隔离工作区验证安装、单来源启用、移除、两种语言、拒绝、部分结果、取消、断线与冲突后重新审批。只有 component/ 目录进入安装包。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为支持 `connectors/` 的本地工具中 cli/index.mts 的绝对路径。[工作流固定版本](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) 尚不支持新目录。CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)验证。发布前核实四处工作流引用均指向同一获批且公开的版本。在隔离工作区验证安装、单来源启用、移除、两种语言、拒绝、部分结果、取消、断线与冲突后重新审批。只有 component/ 目录进入安装包。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
 
 ## 贡献 {#contributing}
 

@@ -9,7 +9,7 @@ const lists = { asana: 'tasks', trello: 'cards', jira: 'issues' }
 
 for (const [id, operation] of Object.entries(lists)) {
   const widget = read('widgets/' + id + '.json')
-  const { operations } = read('connector/' + id + '.json')
+  const { operations } = read('connectors/' + id + '.json')
   const allowed = operations.filter(op => op.availability.includes('widget'))
   const [op] = allowed
   const samples = fixtures.filter(row => row.connector === id && row.caller === 'widget')

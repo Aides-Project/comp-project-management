@@ -28,7 +28,7 @@ const sources = {
 
 test('one installation with three independent connectors', () => {
   assert.equal(manifest.id, 'project-management')
-  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.equal(manifest.minAidesVersion, '0.8.6')
   assert.deepEqual(manifest.connectors.map(c => c.id), Object.keys(sources))
   assert.deepEqual(new Set(fixtures.map(f => f.connector)), new Set(Object.keys(sources)))
 })
@@ -39,7 +39,7 @@ for (const {id, entry} of manifest.connectors) {
   const operations = Object.fromEntries(connector.operations.map(op => [op.id, op]))
   const list = operations[source.read[0]]
   test(id + ' cannot substitute another origin, resource or caller', () => {
-    assert.equal(entry, 'connector/' + id + '.json')
+    assert.equal(entry, 'connectors/' + id + '.json')
     assert.deepEqual(Object.keys(connector).sort(), ['connections', 'operations', 'resources'])
     assert.deepEqual(connector.connections, [{id, origin: source.origin}])
     assert.deepEqual(connector.resources, [{id: source.slot, type: 'resource'}])
